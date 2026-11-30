@@ -660,3 +660,17 @@ html.xmas .xmas-greet,html.xmas .xmas-count{display:inline-flex!important}
   #snow{display:none}
   .bulb,.polaroid,.bauble,.xmas-greet svg{animation:none!important}
 }
+
+/* Christmas: tree-shaped menu button (three lines of growing width + star + trunk) */
+.xmas .burger{position:relative;border-color:#D7E3D9;background:linear-gradient(180deg,#fff,#F3F8F4)}
+.xmas .burger span,.xmas .burger span::before,.xmas .burger span::after{height:2.4px;border-radius:2px;background:#1F5E3B}
+.xmas .burger span::before,.xmas .burger span::after{left:50%}
+.xmas .burger span{width:14px;margin:0;position:relative;left:auto}
+.xmas .burger span::before{width:8px;margin-left:-4px;top:-6px}
+.xmas .burger span::after{width:20px;margin-left:-10px;top:6px}
+.xmas .burger::before{content:"";position:absolute;left:50%;top:9px;width:9px;height:9px;margin-left:-4.5px;background:#E0B23A;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:starglow 2.4s ease-in-out infinite}
+.xmas .burger::after{content:"";position:absolute;left:50%;bottom:10px;width:4px;height:4px;margin-left:-2px;border-radius:1px;background:#8C6239}
+.xmas .burger{place-items:center;padding-top:3px}
+@keyframes starglow{50%{filter:drop-shadow(0 0 4px #F4C430) brightness(1.15);transform:scale(1.12)}}
+.xmas.menu-open .burger::before,.xmas.menu-open .burger::after{opacity:0}
+.xmas.menu-open .burger span::before,.xmas.menu-open .burger span::after{width:20px;margin-left:-10px}

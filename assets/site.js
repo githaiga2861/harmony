@@ -236,20 +236,43 @@
       var ctx = c.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
       function size() { W = window.innerWidth; H = window.innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
       size(); window.addEventListener('resize', size);
-      var count = W < 760 ? 26 : 55;
-      for (var k = 0; k < count; k++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1.2 + Math.random() * 2.6, s: 0.25 + Math.random() * 0.6, w: Math.random() * Math.PI * 2, g: Math.random() < 0.18 });
+      var count = W < 760 ? 24 : 48;
+      /* draw one six-armed snowflake sprite (with side branches), tinted */
+      function sprite(color, px) {
+        var cv = document.createElement('canvas'), S = Math.ceil(px * 2 * dpr) + 4;
+        cv.width = cv.height = S; var g = cv.getContext('2d');
+        g.translate(S / 2, S / 2); g.scale(dpr, dpr);
+        g.strokeStyle = color; g.lineCap = 'round'; g.lineWidth = Math.max(1, px / 7);
+        for (var a = 0; a < 6; a++) {
+          g.save(); g.rotate(a * Math.PI / 3);
+          g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -px);
+          var b1 = px * 0.45, b2 = px * 0.72, l1 = px * 0.3, l2 = px * 0.2;
+          g.moveTo(0, -b1); g.lineTo(-l1 * 0.75, -b1 - l1 * 0.6); g.moveTo(0, -b1); g.lineTo(l1 * 0.75, -b1 - l1 * 0.6);
+          g.moveTo(0, -b2); g.lineTo(-l2 * 0.75, -b2 - l2 * 0.6); g.moveTo(0, -b2); g.lineTo(l2 * 0.75, -b2 - l2 * 0.6);
+          g.stroke(); g.restore();
+        }
+        g.beginPath(); g.arc(0, 0, Math.max(0.8, px / 9), 0, Math.PI * 2); g.fillStyle = color; g.fill();
+        return { cv: cv, S: S / dpr };
+      }
+      var SPR = [];
+      [[4, 'rgba(140,165,190,.6)'], [5.5, 'rgba(140,165,190,.55)'], [7, 'rgba(140,165,190,.5)'], [5, 'rgba(201,162,63,.65)'], [6.5, 'rgba(201,162,63,.55)']]
+        .forEach(function (x) { SPR.push(sprite(x[1], x[0])); });
+      for (var k = 0; k < count; k++) {
+        var gold = Math.random() < 0.2, idx = gold ? 3 + Math.floor(Math.random() * 2) : Math.floor(Math.random() * 3);
+        flakes.push({ x: Math.random() * W, y: Math.random() * H, sp: SPR[idx], s: 0.25 + Math.random() * 0.55, w: Math.random() * Math.PI * 2, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.012 });
+      }
       var running = true;
       document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) requestAnimationFrame(tick); });
       function tick() {
         if (!running) return;
         ctx.clearRect(0, 0, W, H);
         for (var i = 0; i < flakes.length; i++) {
-          var f = flakes[i];
-          f.y += f.s; f.w += 0.012; f.x += Math.sin(f.w) * 0.35;
-          if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
-          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = f.g ? 'rgba(201,162,63,.55)' : 'rgba(150,170,190,.45)';
-          ctx.fill();
+          var f = flakes[i], h = f.sp.S / 2;
+          f.y += f.s; f.w += 0.012; f.x += Math.sin(f.w) * 0.35; f.rot += f.vr;
+          if (f.y > H + 12) { f.y = -12; f.x = Math.random() * W; }
+          ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+          ctx.drawImage(f.sp.cv, -h, -h, f.sp.S, f.sp.S);
+          ctx.restore();
         }
         requestAnimationFrame(tick);
       }
