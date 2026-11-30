@@ -21,11 +21,23 @@ ACTIVITY='assets/img/activity-chair-exercise.jpg'
 
 S = SITE
 
+HD='assets/img/holidays/'
+HOLIDAY = [
+ (HD+'christmas-tree.jpg',"Our Christmas tree","Dressed in red and gold ribbons, poinsettias and soft white lights, with a gold star on top. It glows by the window every evening of the season.","Decorated Christmas tree with red and gold ribbons, ornaments, lights and a gold star by a window"),
+ (HD+'kitchen-ribbons.jpg',"A kitchen wrapped like a gift","Every cabinet is tied with a red ribbon and bow, and festive placemats are set out on the island, so even the kitchen joins the celebration.","White kitchen cabinets tied with red ribbons and bows, with festive red placemats on the island"),
+ (HD+'holiday-lunch.jpg',"Holiday lunch is served","Warm soup and golden quesadillas served at the table, with Santa chair covers and a poinsettia runner. Good food tastes even better in good company.","Lunch trays with soup and quesadillas on a table with a poinsettia runner and Santa chair covers"),
+ (HD+'dining-by-window.jpg',"A table with a view","The Christmas table sits beside big windows looking out over the deck and garden, a bright spot for meals on a grey Washington day.","Christmas-decorated dining table with lunch set out beside large windows overlooking the deck"),
+ (HD+'dining-room-tree.jpg',"The dining room in full festive dress","Santa chair covers, a glowing tree and a cheerful table make the dining room the heart of the season.","Dining room with Christmas tree, Santa chair covers and a table set for lunch"),
+ (HD+'tree-and-kitchen.jpg',"From the living room","A cozy view across the sofa to the tree, the dining table and the ribbon-wrapped kitchen, all one warm, open space.","View from the sofa to the Christmas tree, dining table and decorated kitchen"),
+ (HD+'living-room-stockings.jpg',"Stockings on the wall","Stockings hang on the feature wall above the TV corner, ready for small surprises, with soft lights along the ceiling.","Living room with a sectional sofa, TV, Christmas stockings on the wood-plank wall and LED lights"),
+]
+
 # ───────────────────────── HOME ─────────────────────────
 home = f'''
 <section class="hero">
   <div class="hero-media">{img(OWN_WIDE, "Harmony Living House: a blue single-story home with white trim, a covered porch and a railed ramp to the front door", eager=True)}</div>
   <div class="wrap"><div class="hero-copy">
+    <span class="xmas-only xmas-greet" data-reveal="down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2M2.6 10.6l3.2-.3-1.2-3M21.4 13.4l-3.2.3 1.2 3M2.6 13.4l3.2.3-1.2 3M21.4 10.6l-3.2-.3 1.2-3"/></svg>Season's Greetings</span>
     <span class="hero-name" data-reveal="zoom">HARMONY LIVING HOUSE</span>
     <span class="eyebrow" data-reveal="up">Licensed Adult Family Home &middot; Chehalis, Washington</span>
     <h1 data-split style="--d:.1s">A real home, with <em>caring hands</em> around the clock</h1>
@@ -37,6 +49,7 @@ home = f'''
       <span class="chip" data-reveal="up">{sicon("coins")}Medicaid &amp; Private Pay</span>
     </div>
     <div data-availability style="margin-top:16px"></div>
+    <div class="xmas-only xmas-count" data-xmas-count></div>
   </div></div>
 </section>
 
@@ -46,6 +59,20 @@ home = f'''
     <div class="fact"><b>DSHS</b><span>State-licensed home</span></div>
     <div class="fact"><b>1:1</b><span>Personal care plan</span></div>
     <div class="fact"><b>Home</b><span>Not a facility</span></div>
+  </div>
+</div></section>
+
+<section class="section xmas-only xmas-feature" aria-label="Christmas at Harmony"><div class="wrap">
+  {sec_head("Christmas at Harmony","A cozy <em>Christmas</em> in Chehalis","Ribbons on the cabinets, a glowing tree by the window and a festive table for every meal. The season is something we celebrate together, residents, families and staff alike.")}
+  <div class="garland" data-reveal="up">
+    <svg class="garland-wire" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q300 58 600 22 T1200 10"/></svg>
+    <div class="polaroids">{"".join(f'''<figure class="polaroid" tabindex="0" role="button" aria-label="Enlarge photo: {t}" data-caption="{t}: {d}" style="--r:{rot}deg;--sw:{2.6+0.4*(k%3):.1f}s"><span class="clip" aria-hidden="true"></span>{img(src, alt)}<figcaption>{t}</figcaption></figure>''' for k,((src,t,d,alt),rot) in enumerate(zip(HOLIDAY,[-4,3,-2,4,-3,2,-4])))}</div>
+  </div>
+  <div class="mini-steps xmas-moments" data-stagger=".12">
+    <div class="mini" data-reveal="up" data-draw><div class="ico-badge">{icon("utensils")}</div><h3>Festive meals</h3><p>Seasonal favorites, warm drinks and holiday treats, served at a table dressed for the occasion.</p></div>
+    <div class="mini" data-reveal="up" data-draw><div class="ico-badge">{icon("music")}</div><h3>Carols &amp; movies</h3><p>Christmas music, classic holiday films and cozy afternoons by the tree.</p></div>
+    <div class="mini" data-reveal="up" data-draw><div class="ico-badge">{icon("users")}</div><h3>Family visits</h3><p>Families are warmly welcome to visit and share the season with their loved ones.</p></div>
+    <div class="mini" data-reveal="up" data-draw><div class="ico-badge">{icon("sparkle")}</div><h3>Decorating together</h3><p>Residents help choose the ribbons, ornaments and lights that make the house shine.</p></div>
   </div>
 </div></section>
 
@@ -341,7 +368,14 @@ ourhome = page_hero("Our Home","Take a look around","A bright, single-level home
   {sec_head("Photo gallery","Inside &amp; outside <em>Harmony</em>","Tap any photo to see it larger.")}
   <div class="gallery g3gal">{gal_items}</div>
 </div></section>
-<div class="lightbox" role="dialog" aria-label="Photo viewer"><button class="lb-close" type="button" aria-label="Close">{sicon("x")}</button><img class="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><p></p></div>
+
+<section class="section tint holidays" id="holidays"><div class="wrap">
+  {sec_head("Holidays at Harmony","We <em>celebrate</em> together, all year round","Holidays are a cherished part of life in our home. Each season we decorate, plan special meals and make time for the traditions that bring residents and families together, from Christmas and New Year to Thanksgiving, Easter, birthdays and everything in between.")}
+  <div class="gallery g3gal">{"".join(f'''<div class="g-item" tabindex="0" role="button" aria-label="Enlarge photo: {t}" data-caption="{t}: {d}" data-reveal="up" style="--d:{(i%3)*0.1:.2f}s">
+  <figure>{img(src, alt)}<span class="zoom">{sicon("expand")}</span></figure>
+  <figcaption><h3>{t}</h3><p>{d}</p></figcaption></div>''' for i,(src,t,d,alt) in enumerate(HOLIDAY))}</div>
+</div></section>
+
 
 <section class="section tint"><div class="wrap">
   {sec_head("A day at Harmony","Gentle rhythms, <em>familiar</em> routines","No two days are identical, because they follow each resident. Here's what a typical day can look like.")}

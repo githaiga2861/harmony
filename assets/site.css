@@ -583,3 +583,80 @@ html.lb-lock,html.lb-lock body{overflow:hidden!important;touch-action:none}
 .avail-waitlist i{background:#9A6B5B;animation:none}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(62,155,91,0)}100%{box-shadow:0 0 0 0 rgba(62,155,91,0)}}
 .form-ok{display:none}
+
+/* ═══════════ SEASONAL: CHRISTMAS (html.xmas) ═══════════ */
+:root{--x-red:#A3192E;--x-red-2:#C62B3B;--x-green:#1F5E3B;--x-gold:#C9A23F}
+.xmas-only{display:none!important}
+html.xmas section.xmas-only{display:block!important}
+html.xmas .xmas-greet,html.xmas .xmas-count{display:inline-flex!important}
+.xmas .eyebrow::before,.xmas .eyebrow::after{background:linear-gradient(90deg,var(--x-red),var(--x-gold))}
+
+/* fairy lights */
+.fairy{position:absolute;left:0;right:0;height:26px;pointer-events:none;z-index:5}
+.fairy svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fairy path{fill:none;stroke:#2F3B31;stroke-width:1.2;opacity:.55}
+.bulb{position:absolute;width:7px;height:11px;margin-left:-3.5px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 6px 2px var(--c),0 0 14px 3px color-mix(in srgb,var(--c) 45%,transparent);animation:twinkle var(--t,2.4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.bulb::before{content:"";position:absolute;left:1px;top:-3px;width:5px;height:4px;border-radius:1px;background:#4A524C}
+@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}45%{opacity:.35;filter:brightness(.7);box-shadow:0 0 2px 0 var(--c)}}
+.site-header .fairy{bottom:-22px}
+.mbar .fairy{top:-14px}
+.xmas-farewell .fairy{top:-4px}
+.xmas .site-header{overflow:visible}
+
+/* snow */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+/* hero greeting + countdown */
+.xmas-greet{align-items:center;gap:9px;margin:0 auto 14px;padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,var(--x-red),var(--x-red-2));color:#FFF6E5;font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 8px 24px rgba(163,25,46,.28)}
+.xmas-greet svg{width:15px;height:15px;fill:none;stroke:#FCE7B2;stroke-width:1.6;stroke-linecap:round;animation:spinflake 9s linear infinite}
+@keyframes spinflake{to{transform:rotate(360deg)}}
+.xmas-count{align-items:center;gap:10px;margin-top:14px;padding:9px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:.9rem;color:var(--ink-2)}
+.xmas-count b{font-family:var(--display);font-size:1.6rem;font-weight:600;color:var(--x-red);line-height:1}
+.xmas-count .tree{width:22px;height:22px}
+
+/* Christmas feature: polaroid garland */
+.xmas-feature{background:radial-gradient(circle at 12% 18%,rgba(163,25,46,.06),transparent 40%),radial-gradient(circle at 88% 80%,rgba(31,94,59,.07),transparent 42%),var(--cream);border-block:1px solid rgba(201,162,63,.18)}
+.garland{position:relative;margin:10px -12px 46px;padding-top:26px}
+.garland-wire{position:absolute;left:0;right:0;top:0;width:100%;height:60px;pointer-events:none}
+.garland-wire path{fill:none;stroke:#2F5A3E;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 7;opacity:.9}
+.polaroids{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 16px 30px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.polaroid{flex:0 0 clamp(190px,22vw,250px);scroll-snap-align:center;background:#fff;padding:10px 10px 0;border-radius:4px;box-shadow:0 14px 30px rgba(29,34,43,.16);position:relative;transform:rotate(var(--r));transform-origin:50% -18px;animation:sway var(--sw,3s) ease-in-out infinite alternate;cursor:zoom-in;transition:box-shadow .5s}
+.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px;transition:filter .5s}
+.polaroid figcaption{font-family:var(--display);font-style:italic;font-size:1.08rem;color:var(--ink);text-align:center;padding:10px 6px 14px;line-height:1.25}
+.polaroid .clip{position:absolute;left:50%;top:-14px;width:12px;height:26px;margin-left:-6px;border-radius:3px;background:linear-gradient(90deg,#B98B5A,#9C6F42);box-shadow:0 2px 4px rgba(0,0,0,.25);z-index:2}
+.polaroid:hover,.polaroid:focus-visible{animation-play-state:paused;box-shadow:0 26px 50px rgba(29,34,43,.24);z-index:3}
+.polaroid:hover img{filter:saturate(1.12) brightness(1.04)}
+@keyframes sway{from{transform:rotate(calc(var(--r) - 1.6deg))}to{transform:rotate(calc(var(--r) + 1.6deg))}}
+.xmas-moments .mini{background:#fff}
+.xmas-moments .ico-badge{background:linear-gradient(145deg,#fff,#FBE3E6);border-color:#EBB9C0}
+.xmas-moments .ico{color:var(--x-red)}
+.xmas-moments .mini:hover .ico-badge{background:linear-gradient(135deg,var(--x-red),var(--x-red-2))}
+
+/* farewell with hanging baubles */
+.xmas-farewell{position:relative;padding:clamp(90px,12vw,140px) 0 clamp(60px,8vw,90px);background:linear-gradient(180deg,var(--ivory),#FBF3EA);border-top:1px solid rgba(201,162,63,.2);overflow:hidden}
+.xmas-farewell .xf-title{font-size:clamp(2rem,4.4vw,3.2rem);margin:12px auto 14px;max-width:18ch}
+.xmas-farewell .xf-title em{background:linear-gradient(135deg,var(--x-red),#D9473F);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.xf-sign{font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--x-green);margin-top:12px}
+.baubles{position:absolute;inset:0 0 auto 0;height:120px;pointer-events:none}
+.bauble{position:absolute;top:0;width:2px;background:linear-gradient(#C9A23F,#8C7430);transform-origin:top center;animation:bswing 4s ease-in-out infinite alternate}
+.bauble::after{content:"";position:absolute;left:50%;bottom:-26px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 6%,var(--bc) 22%,color-mix(in srgb,var(--bc) 60%,#000) 100%);box-shadow:0 8px 16px rgba(0,0,0,.15)}
+.bauble::before{content:"";position:absolute;left:50%;bottom:2px;width:9px;height:6px;margin-left:-4.5px;border-radius:2px;background:#C9A23F;z-index:1}
+.b1{left:9%;height:48px;--bc:#A3192E;animation-delay:-.8s}
+.b2{left:24%;height:76px;--bc:#C9A23F;animation-duration:5s}
+.b3{left:76%;height:58px;--bc:#1F5E3B;animation-delay:-2s}
+.b4{left:90%;height:84px;--bc:#A3192E;animation-duration:4.6s}
+.b5{left:62%;height:36px;--bc:#C9A23F;animation-delay:-1.3s}
+@keyframes bswing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+
+/* holidays gallery (always on Our Home) */
+.holidays .g-item figure{aspect-ratio:4/3}
+
+@media (max-width:760px){
+  .b2,.b5{display:none}
+  .polaroid{flex-basis:72vw}
+  .xmas-count{font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #snow{display:none}
+  .bulb,.polaroid,.bauble,.xmas-greet svg{animation:none!important}
+}

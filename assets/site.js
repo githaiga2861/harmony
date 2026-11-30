@@ -102,7 +102,7 @@
   }
   if (lb) {
     var lbImg = lb.querySelector('img'), lbTxt = lb.querySelector('p');
-    document.querySelectorAll('.g-item').forEach(function (g) {
+    document.querySelectorAll('.g-item, .polaroid').forEach(function (g) {
       function open() {
         var im = g.querySelector('img');
         lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
@@ -191,6 +191,71 @@
   }
   fitName(); window.addEventListener('resize', fitName);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
+
+  /* ═══ Christmas season extras ═══ */
+  if (document.documentElement.classList.contains('xmas')) {
+    var COLORS = ['#E53935', '#F4C430', '#2E9E5B', '#3B82F6', '#EC4899', '#FF8A3D'];
+    function fairy(host, where) {
+      if (!host) return;
+      var f = document.createElement('div'); f.className = 'fairy'; f.setAttribute('aria-hidden', 'true');
+      var w = host.clientWidth || window.innerWidth, n = Math.max(10, Math.round(w / 46)), sag = 9;
+      var d = 'M0 4';
+      for (var i = 0; i < n; i++) { var x0 = (i / n) * 100, x1 = ((i + 1) / n) * 100; d += ' Q' + ((x0 + x1) / 2) + ' ' + (4 + sag) + ' ' + x1 + ' 4'; }
+      f.innerHTML = '<svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="' + d + '" vector-effect="non-scaling-stroke"/></svg>';
+      for (var j = 0; j < n; j++) {
+        var b = document.createElement('span'); b.className = 'bulb';
+        b.style.left = ((j + 0.5) / n * 100) + '%'; b.style.top = (4 + sag * 0.5) + 'px';
+        b.style.setProperty('--c', COLORS[j % COLORS.length]);
+        b.style.setProperty('--dl', (-(j * 0.37) % 2.4).toFixed(2) + 's');
+        b.style.setProperty('--t', (1.8 + (j % 4) * 0.35).toFixed(2) + 's');
+        f.appendChild(b);
+      }
+      host.appendChild(f);
+    }
+    fairy(document.querySelector('.site-header'));
+    fairy(document.querySelector('.mbar'));
+    fairy(document.querySelector('.xmas-farewell'));
+
+    /* countdown */
+    var cd = document.querySelector('[data-xmas-count]');
+    if (cd) {
+      var now = new Date(), xm = new Date(now.getFullYear(), 11, 25), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var days = Math.round((xm - today) / 86400000), msg;
+      var tree = '<svg class="tree" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4 5h-2.5l4 5h-2.5l4.5 6H4.5L9 12H6.5l4-5H8z" fill="#1F5E3B"/><rect x="10.8" y="18" width="2.4" height="4" fill="#8C6239"/><circle cx="12" cy="2.6" r="1.4" fill="#F4C430"/></svg>';
+      if (days > 1) msg = tree + '<b>' + days + '</b><span>days until Christmas</span>';
+      else if (days === 1) msg = tree + '<span>Christmas Eve at Harmony</span>';
+      else if (days === 0) msg = tree + '<span>Merry Christmas from all of us!</span>';
+      else msg = tree + '<span>Happy holidays from Harmony</span>';
+      cd.innerHTML = msg;
+    }
+
+    /* gentle snowfall */
+    if (!reduce) {
+      var c = document.createElement('canvas'); c.id = 'snow'; c.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(c);
+      var ctx = c.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
+      function size() { W = window.innerWidth; H = window.innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      size(); window.addEventListener('resize', size);
+      var count = W < 760 ? 26 : 55;
+      for (var k = 0; k < count; k++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1.2 + Math.random() * 2.6, s: 0.25 + Math.random() * 0.6, w: Math.random() * Math.PI * 2, g: Math.random() < 0.18 });
+      var running = true;
+      document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) requestAnimationFrame(tick); });
+      function tick() {
+        if (!running) return;
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.y += f.s; f.w += 0.012; f.x += Math.sin(f.w) * 0.35;
+          if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.g ? 'rgba(201,162,63,.55)' : 'rgba(150,170,190,.45)';
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+  }
 
   /* Year */
   document.querySelectorAll('[data-year]').forEach(function (y) { y.textContent = new Date().getFullYear(); });

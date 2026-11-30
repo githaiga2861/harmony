@@ -222,6 +222,7 @@ def layout(slug, title, desc, content, hint_pop=None):
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/season.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -254,6 +255,17 @@ def layout(slug, title, desc, content, hint_pop=None):
 <main id="main">
 {content}
 </main>
+<section class="xmas-only xmas-farewell" aria-label="Season's greetings">
+  <div class="baubles" aria-hidden="true">
+    <span class="bauble b1"></span><span class="bauble b2"></span><span class="bauble b3"></span><span class="bauble b4"></span><span class="bauble b5"></span>
+  </div>
+  <div class="wrap center">
+    <span class="eyebrow">Season's Greetings</span>
+    <h2 class="xf-title">Merry Christmas from our <em>home</em> to yours</h2>
+    <p class="lead">Wishing every resident, family and friend of Harmony a season filled with warmth, good company and peace. Thank you for being part of our story this year.</p>
+    <p class="xf-sign">With love, Penninah &amp; the Harmony Living House family</p>
+  </div>
+</section>
 <footer class="footer"><div class="wrap">
   <div class="f-grid">
     <div class="f-brand" data-reveal="up">
@@ -281,6 +293,7 @@ def layout(slug, title, desc, content, hint_pop=None):
   <a class="go" href="contact.html">{sicon('calendar')}Book a Tour</a>
 </nav>
 <button class="totop" type="button" aria-label="Back to top">{sicon('up')}</button>
+<div class="lightbox" role="dialog" aria-label="Photo viewer"><button class="lb-close" type="button" aria-label="Close">{sicon("x")}</button><img class="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><p></p></div>
 {hp}
 <script src="assets/site.js" defer></script>
 </body>
