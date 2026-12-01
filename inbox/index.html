@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f2a37">
+<title>My Inbox</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Inbox">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--ink:#16202b;--ink2:#4a5563;--ink3:#7c8693;--line:#e3e7ec;--bg:#f5f7fa;--acc:#2f6f6a;--acc2:#1f2a37;
+--p:#833947;--p-bg:#fff0f0;--h:#A47E22;--h-bg:#F6EDD3;--shadow:0 16px 40px -22px rgba(22,32,43,.35);--r:16px}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;color:var(--ink2);background:var(--bg);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{color:var(--ink);margin:0;font-weight:700;letter-spacing:-.01em}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit}
+.hide{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:12px;font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.main{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.btn.danger{color:#b42318;border-color:#f4c7c3;background:#fff6f5}
+.btn:disabled{opacity:.6}
+.inp{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(47,111,106,.14)}
+.field{display:block;margin-bottom:14px}
+.field span{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.dot.p{background:#e35656}.dot.h{background:#C9A23F}
+.msg{margin-top:12px;font-size:.88rem;padding:10px 14px;border-radius:12px}
+.msg.err{background:#fff1f0;color:#b42318}.msg.ok{background:#ecfdf3;color:#067647}
+.screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(700px 400px at 100% 0%,#dfe9ea,transparent 60%),var(--bg)}
+.card0{width:min(420px,100%);background:#fff;border-radius:24px;padding:30px 26px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card0 .ic{width:76px;height:76px;border-radius:18px;display:block;margin:0 auto 12px;box-shadow:var(--shadow)}
+.card0 h1{text-align:center;font-size:1.5rem}
+.card0 p.sub{text-align:center;color:var(--ink3);margin:4px 0 20px;font-size:.92rem}
+.card0 .btn.main{width:100%;padding:13px}
+.toggle{display:flex;align-items:center;gap:10px;margin:4px 0 14px;font-size:.9rem;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--acc2)}
+.ios-step{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.ios-step:last-child{border-bottom:0}
+.ios-step .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--acc2);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.ios-step svg{width:19px;height:19px;vertical-align:-4px;color:#007aff}
+.arrow{position:fixed;left:50%;bottom:10px;font-size:2rem;color:var(--acc2);animation:bob 1.2s ease-in-out infinite;transform:translateX(-50%)}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+/* app */
+.top{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .in{max-width:900px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.top img{width:38px;height:38px;border-radius:10px}
+.top .t{flex:1}.top .t b{display:block;color:var(--ink);font-size:1.05rem}.top .t small{color:var(--ink3);font-size:.78rem}
+main{max-width:900px;margin:0 auto;padding:16px 16px 60px}
+.nudge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px;border-radius:14px;background:#fff;border:1px solid #f0d9a8;font-weight:600;color:#7a5a12}
+.nudge span{flex:1;min-width:170px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.4rem;color:var(--ink)}.stat span{font-size:.72rem;color:var(--ink3)}
+.stat.new b{color:#e35656}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tab{border:0;background:none;padding:10px 12px;font-weight:600;color:var(--ink3);border-bottom:2.5px solid transparent;margin-bottom:-1px;cursor:pointer}
+.tab.on{color:var(--ink);border-color:var(--acc2)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
+#q{margin-bottom:12px}
+.empty{background:#fff;border:1.5px dashed var(--line);border-radius:var(--r);padding:34px 16px;text-align:center;color:var(--ink3)}
+.req{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;box-shadow:0 6px 16px -14px rgba(22,32,43,.35)}
+.req.s-p{border-left:4px solid var(--p)}.req.s-h{border-left:4px solid var(--h)}
+.rh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.rh h3{font-size:1.08rem}
+.site{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:4px}
+.site.p{background:var(--p-bg);color:var(--p)}.site.h{background:var(--h-bg);color:var(--h)}
+.badge{font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.b-new{background:#fff1f0;color:#c4320a}.b-contacted{background:#eff6ff;color:#1d4ed8}.b-toured{background:#ecfdf3;color:#067647}.b-closed{background:#f3f4f6;color:#6b7280}
+time{display:block;font-size:.76rem;color:var(--ink3);margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0;font-size:.85rem}.meta b{color:var(--ink);font-weight:600}
+.quote{background:var(--bg);border-radius:10px;padding:9px 12px;font-size:.9rem;color:var(--ink);white-space:pre-wrap;margin-bottom:10px}
+.contact{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.edit{display:grid;grid-template-columns:130px 1fr;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.edit textarea{min-height:42px;grid-column:1/-1}
+.edit .acts{grid-column:1/-1;display:flex;gap:8px}
+.upd{font-size:.74rem;color:var(--ink3);margin-top:6px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.panel h2{font-size:1.1rem;margin-bottom:4px}.panel p.d{margin:0 0 14px;color:var(--ink3);font-size:.9rem}
+.nstate{padding:11px 14px;border-radius:12px;background:var(--bg);font-weight:600;color:var(--ink)}
+.nstate.on{background:#ecfdf3;color:#067647}.nstate.off{background:#fff6e6;color:#93370d}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.siteRow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.siteRow:last-child{border-bottom:0}.siteRow b{flex:1;color:var(--ink)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(22,32,43,.45);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
+.mcard{width:min(360px,100%);background:#fff;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:var(--shadow)}
+.mcard h2{margin:8px 0 6px}.mcard p{color:var(--ink3);margin:0 0 16px;font-size:.93rem}.mcard .btn{width:100%;padding:12px;margin-top:8px}
+.req.flash{animation:flash 2.4s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px rgba(47,111,106,.4)}100%{box-shadow:none}}
+</style>
+</head>
+<body>
+
+<section class="screen hide" id="v-install">
+  <div class="card0">
+    <img class="ic" src="icon-192.png" alt="">
+    <h1>My Inbox</h1>
+    <p class="sub">Tour requests from Precious Gift and Harmony in one place, with instant alerts.</p>
+    <div id="ios-steps" class="hide">
+      <div class="ios-step"><span class="n">1</span><span>Tap <b>Share</b> <svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> in Safari</span></div>
+      <div class="ios-step"><span class="n">2</span><span>Tap <b>Add to Home Screen</b>, then <b>Add</b></span></div>
+      <div class="ios-step"><span class="n">3</span><span>Open <b>My Inbox</b> from your Home Screen</span></div>
+    </div>
+    <button class="btn main hide" id="b-install" type="button">⤓ Install app</button>
+    <div class="msg err hide" id="inst-hint"></div>
+    <p style="text-align:center;margin:16px 0 0"><a href="#" id="inst-skip" style="font-size:.86rem">Continue in the browser</a></p>
+  </div>
+  <div class="arrow hide" id="arrow">⬇</div>
+</section>
+
+<section class="screen hide" id="v-login">
+  <div class="card0">
+    <img class="ic" src="icon-192.png" alt="">
+    <h1>My Inbox</h1>
+    <p class="sub">Enter each site's password once. Leave one empty to skip that site.</p>
+    <form id="f-login">
+      <label class="field"><span><i class="dot p"></i>Precious Gift password</span><input class="inp" id="i-p" type="password" autocomplete="off"></label>
+      <label class="field"><span><i class="dot h"></i>Harmony website PIN</span><input class="inp" id="i-h" type="password" autocomplete="off"></label>
+      <label class="toggle"><input type="checkbox" id="i-keep" checked> Keep me signed in on this device</label>
+      <button class="btn main" type="submit">Sign in</button>
+      <div class="msg err hide" id="login-err"></div>
+    </form>
+  </div>
+</section>
+
+<div class="hide" id="v-app">
+  <header class="top"><div class="in">
+    <img src="icon-192.png" alt="">
+    <div class="t"><b>My Inbox</b><small id="sites-line"></small></div>
+    <button class="btn" id="b-refresh" type="button" aria-label="Refresh">⟳</button>
+  </div></header>
+  <main>
+    <div class="nudge hide" id="nudge">🔔 <span id="nudge-t">Turn on alerts so you never miss a tour request.</span><button class="btn main" id="b-nudge" type="button">Turn on</button></div>
+    <div class="stats" id="stats"></div>
+    <nav class="tabs">
+      <button class="tab on" data-tab="list" type="button">Requests</button>
+      <button class="tab" data-tab="alerts" type="button">🔔 Alerts</button>
+      <button class="tab" data-tab="sites" type="button">Sites</button>
+    </nav>
+    <section id="t-list">
+      <div class="chips" id="chips"></div>
+      <input class="inp" id="q" type="search" placeholder="Search name, phone, email, message…">
+      <div id="list"></div>
+    </section>
+    <section id="t-alerts" class="hide">
+      <div class="panel">
+        <h2>Alerts on this iPhone</h2>
+        <p class="d">One alert for every new tour request on either site, even when the app is closed.</p>
+        <div class="nstate" id="n-state">Checking…</div>
+        <div class="row">
+          <button class="btn main" id="b-on" type="button">🔔 Turn on alerts</button>
+          <button class="btn" id="b-test" type="button">Send test</button>
+          <button class="btn danger" id="b-off" type="button">Turn off</button>
+        </div>
+        <div class="upd" id="n-msg"></div>
+      </div>
+    </section>
+    <section id="t-sites" class="hide">
+      <div class="panel">
+        <h2>Connected sites</h2>
+        <p class="d">Your passwords are saved only on this device.</p>
+        <div id="site-rows"></div>
+        <div class="row"><button class="btn" id="b-edit" type="button">Change passwords</button><button class="btn danger" id="b-out" type="button">Sign out</button></div>
+      </div>
+      <div class="panel">
+        <h2>Owner apps</h2>
+        <p class="d">Open each owner's own back office.</p>
+        <div class="row"><a class="btn" href="https://preciousgiftadultfamilyhomellc.com/staff/" target="_blank" rel="noopener"><i class="dot p"></i>Precious Gift</a><a class="btn" href="../office/" target="_blank" rel="noopener"><i class="dot h"></i>Harmony</a></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hide" id="m-alerts" role="dialog" aria-modal="true">
+  <div class="mcard"><div style="font-size:2.2rem">🔔</div><h2>Get instant alerts?</h2>
+    <p>We'll notify this iPhone the moment a family sends a tour request on either site.</p>
+    <button class="btn main" id="m-allow" type="button">Allow alerts</button><button class="btn" id="m-later" type="button">Not now</button></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var SB = 'https://gkmvglzjrsneqkrlvohp.supabase.co';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdrbXZnbHpqcnNuZXFrcmx2b2hwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2OTU0NTMsImV4cCI6MjA5MDI3MTQ1M30.bcGB06-v9xmJmgkY-4KbnHPgi13qP7_ng-BJHifd0UY';
+  var VAPID = 'BKxvERDmprCQnzLewC2Z5ZxarvIUFg36NfxFIZsO2mk7oF5p6IJYLeY1ZdbE7XDF3fsX7ocIVDcUfPOJPDLrNSM';
+  var STATUS = { new: 'New', contacted: 'Contacted', toured: 'Toured', closed: 'Closed' };
+  var SITES = {
+    p: { name: 'Precious Gift', check: 'precious_admin_check', arg: 'p_pass', list: 'precious_list_inquiries', update: 'precious_update_inquiry', del: 'precious_delete_inquiry',
+         save: 'precious_save_push', remove: 'precious_remove_push', fn: 'precious-push', ok: function (r) { return r === 'ok'; } },
+    h: { name: 'Harmony', check: 'web_admin_check', arg: 'p_pin', list: 'web_list_inquiries', update: 'web_update_inquiry', del: 'web_delete_inquiry',
+         save: 'harmony_save_push', remove: 'harmony_remove_push', fn: 'harmony-push', ok: function (r) { return r === true || r === 'ok'; } }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var when = function (iso) { return iso ? new Date(iso).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' WA' : ''; };
+  var digits = function (p) { var d = String(p || '').replace(/\D/g, ''); return d.length === 10 ? '1' + d : d; };
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inApp = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var pushOK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && (!isIOS || inApp);
+
+  // passwords: { p: '...', h: '...' } (only on this device)
+  var PW = {};
+  function loadPW() { try { PW = JSON.parse(sessionStorage.getItem('mi_pw') || localStorage.getItem('mi_pw') || '{}'); } catch (e) { PW = {}; } }
+  function savePW(keep) { var v = JSON.stringify(PW); try { sessionStorage.setItem('mi_pw', v); if (keep) localStorage.setItem('mi_pw', v); else localStorage.removeItem('mi_pw'); } catch (e) {} }
+  function clearPW() { PW = {}; try { sessionStorage.removeItem('mi_pw'); localStorage.removeItem('mi_pw'); } catch (e) {} }
+  var active = function () { return Object.keys(SITES).filter(function (k) { return PW[k]; }); };
+
+  function rpc(fn, args) {
+    return fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) })
+      .then(function (r) { return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {} if (!r.ok) throw new Error((j && j.message) || ('Error ' + r.status)); return j; }); });
+  }
+  function siteArgs(k, extra) { var a = {}; a[SITES[k].arg] = PW[k]; for (var x in extra) a[x] = extra[x]; return a; }
+  function show(v) { ['v-install', 'v-login', 'v-app'].forEach(function (x) { $(x).classList.toggle('hide', x !== v); }); }
+
+  // ── Sign in ──
+  var permAsk = null;
+  $('f-login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pp = $('i-p').value, hp = $('i-h').value, btn = this.querySelector('button'), err = $('login-err');
+    if (!pp && !hp) { err.textContent = 'Enter at least one password.'; err.classList.remove('hide'); return; }
+    if (pushOK && Notification.permission === 'default') permAsk = Notification.requestPermission().catch(function () { return 'default'; });
+    btn.disabled = true; err.classList.add('hide');
+    var tries = [];
+    if (pp) tries.push(rpc(SITES.p.check, { p_pass: pp }).then(function (r) { return SITES.p.ok(r) ? ['p', pp] : ['p', null]; }).catch(function () { return ['p', null]; }));
+    if (hp) tries.push(rpc(SITES.h.check, { p_pin: hp }).then(function (r) { return SITES.h.ok(r) ? ['h', hp] : ['h', null]; }).catch(function () { return ['h', null]; }));
+    Promise.all(tries).then(function (res) {
+      var bad = res.filter(function (x) { return !x[1]; }).map(function (x) { return SITES[x[0]].name; });
+      if (bad.length) { err.textContent = 'Wrong password for ' + bad.join(' and ') + '.'; err.classList.remove('hide'); return; }
+      PW = {}; res.forEach(function (x) { PW[x[0]] = x[1]; }); savePW($('i-keep').checked);
+      $('i-p').value = $('i-h').value = '';
+      load();
+      (permAsk || Promise.resolve(pushOK ? Notification.permission : 'denied')).then(function (perm) {
+        if (perm === 'granted') enable(); else if (perm === 'default' && pushOK) $('m-alerts').classList.remove('hide');
+      });
+    }).then(function () { btn.disabled = false; });
+  });
+
+  // ── Data ──
+  var items = [], filter = 'all', q = '';
+  function norm(k, r) {
+    return { site: k, id: String(r.id), name: r.name, phone: r.phone, email: r.email, inquiring_for: r.inquiring_for, interest: r.interest,
+      preferred_time: r.preferred_time, message: r.message, status: r.status || 'new', notes: r.staff_notes || '', created_at: r.created_at,
+      upd_at: r.updated_at || r.handled_at, upd_by: r.updated_by || r.handled_by };
+  }
+  function load() {
+    loadPW();
+    if (!active().length) return show('v-login');
+    show('v-app');
+    $('sites-line').textContent = active().map(function (k) { return SITES[k].name; }).join(' · ');
+    Promise.all(active().map(function (k) {
+      return rpc(SITES[k].list, siteArgs(k, {})).then(function (rows) { return (rows || []).map(function (r) { return norm(k, r); }); }).catch(function () { return []; });
+    })).then(function (all) {
+      items = [].concat.apply([], all).sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); });
+      render(); refreshPush(); setTimeout(focusHash, 60);
+    });
+  }
+  function render() {
+    var c = { new: 0, contacted: 0, toured: 0, closed: 0 };
+    items.forEach(function (i) { c[i.status] = (c[i.status] || 0) + 1; });
+    $('stats').innerHTML = [['new', 'New'], ['contacted', 'Contacted'], ['toured', 'Toured'], ['closed', 'Closed']]
+      .map(function (s) { return '<div class="stat ' + s[0] + '"><b>' + (c[s[0]] || 0) + '</b><span>' + s[1] + '</span></div>'; }).join('');
+    var chips = [['all', 'All'], ['new', 'New']].concat(active().map(function (k) { return [k, SITES[k].name]; }));
+    $('chips').innerHTML = chips.map(function (f) { return '<button type="button" class="chip' + (filter === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + (SITES[f[0]] ? '<i class="dot ' + f[0] + '"></i>' : '') + f[1] + '</button>'; }).join('');
+    var t = q.toLowerCase();
+    var list = items.filter(function (i) {
+      if (filter === 'new' && i.status !== 'new') return false;
+      if (SITES[filter] && i.site !== filter) return false;
+      return !t || [i.name, i.phone, i.email, i.message, i.notes].join(' ').toLowerCase().indexOf(t) > -1;
+    });
+    if (!list.length) { $('list').innerHTML = '<div class="empty">' + (items.length ? 'Nothing matches this view.' : 'No tour requests yet.') + '</div>'; return; }
+    $('list').innerHTML = list.map(function (i) {
+      var first = String(i.name || '').split(' ')[0], sn = SITES[i.site].name;
+      var meta = [['Phone', i.phone], ['Email', i.email], ['For', i.inquiring_for], ['Interest', i.interest], ['Tour', i.preferred_time]]
+        .filter(function (m) { return m[1]; }).map(function (m) { return '<span>' + m[0] + ': <b>' + esc(m[1]) + '</b></span>'; }).join('');
+      return '<article class="req s-' + i.site + '" data-site="' + i.site + '" data-id="' + esc(i.id) + '">' +
+        '<div class="rh"><div><h3>' + esc(i.name) + '</h3><span class="site ' + i.site + '"><i class="dot ' + i.site + '"></i>' + sn + '</span><time>' + when(i.created_at) + '</time></div><span class="badge b-' + esc(i.status) + '">' + (STATUS[i.status] || esc(i.status)) + '</span></div>' +
+        '<div class="meta">' + meta + '</div>' + (i.message ? '<div class="quote">' + esc(i.message) + '</div>' : '') +
+        '<div class="contact">' + (i.phone ? '<a class="btn" href="tel:+' + digits(i.phone) + '">📞 Call</a><a class="btn" href="sms:+' + digits(i.phone) + '">💬 Text</a><a class="btn" href="https://wa.me/' + digits(i.phone) + '?text=' + encodeURIComponent('Hi ' + first + ', this is ' + (i.site === 'p' ? 'Precious Gift Adult Family Home' : 'Harmony Living House') + ' following up on your tour request.') + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
+        (i.email ? '<a class="btn" href="mailto:' + encodeURIComponent(i.email) + '">✉ Email</a>' : '') + '</div>' +
+        '<div class="edit"><select class="inp e-st">' + Object.keys(STATUS).map(function (k) { return '<option value="' + k + '"' + (k === i.status ? ' selected' : '') + '>' + STATUS[k] + '</option>'; }).join('') + '</select>' +
+        '<div class="acts" style="grid-column:auto"><button class="btn main e-save" type="button">Save</button><button class="btn danger e-del" type="button">Delete</button></div>' +
+        '<textarea class="inp e-notes" placeholder="Notes">' + esc(i.notes) + '</textarea></div>' +
+        (i.upd_at ? '<div class="upd">Updated ' + when(i.upd_at) + (i.upd_by ? ' by ' + esc(i.upd_by) : '') + '</div>' : '') + '</article>';
+    }).join('');
+  }
+  $('chips').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { filter = b.getAttribute('data-f'); render(); } });
+  $('q').addEventListener('input', function () { q = this.value.trim(); render(); });
+  $('list').addEventListener('click', function (e) {
+    var card = e.target.closest('.req'); if (!card) return;
+    var k = card.getAttribute('data-site'), id = card.getAttribute('data-id');
+    var item = items.filter(function (x) { return x.site === k && x.id === id; })[0]; if (!item) return;
+    var pid = k === 'p' ? Number(id) : id;
+    if (e.target.closest('.e-save')) {
+      var st = card.querySelector('.e-st').value, notes = card.querySelector('.e-notes').value.trim();
+      rpc(SITES[k].update, siteArgs(k, { p_id: pid, p_status: st, p_notes: notes || null, p_by: 'Admin' })).then(function (ok) {
+        if (!ok) throw new Error('Not saved: check the ' + SITES[k].name + ' password in Sites.');
+        item.status = st; item.notes = notes; item.upd_at = new Date().toISOString(); item.upd_by = 'Admin'; render();
+      }).catch(function (err) { alert(err.message); });
+    }
+    if (e.target.closest('.e-del') && confirm('Delete the request from ' + item.name + ' (' + SITES[k].name + ')? This cannot be undone.')) {
+      rpc(SITES[k].del, siteArgs(k, { p_id: pid })).then(function (ok) {
+        if (!ok) throw new Error('Not deleted.');
+        items = items.filter(function (x) { return x !== item; }); render();
+      }).catch(function (err) { alert(err.message); });
+    }
+  });
+  function focusHash() {
+    var m = location.hash.match(/^#([ph])-([A-Za-z0-9-]+)/); if (!m) return;
+    var el = document.querySelector('.req[data-site="' + m[1] + '"][data-id="' + m[2] + '"]');
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); history.replaceState(null, '', location.pathname); }
+  }
+  window.addEventListener('hashchange', load);
+
+  // ── Tabs / sites ──
+  document.querySelector('.tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab'); if (!b) return;
+    document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t === b); });
+    ['list', 'alerts', 'sites'].forEach(function (k) { $('t-' + k).classList.toggle('hide', k !== b.getAttribute('data-tab')); });
+    if (b.getAttribute('data-tab') === 'sites') $('site-rows').innerHTML = Object.keys(SITES).map(function (k) {
+      return '<div class="siteRow"><i class="dot ' + k + '"></i><b>' + SITES[k].name + '</b><span>' + (PW[k] ? '✓ Connected' : 'Not connected') + '</span></div>';
+    }).join('');
+  });
+  $('b-refresh').addEventListener('click', load);
+  $('b-edit').addEventListener('click', function () { show('v-login'); });
+  $('b-out').addEventListener('click', function () { clearPW(); show('v-login'); });
+
+  // ── Alerts (one subscription, saved to every connected site) ──
+  var reg = null;
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(function (r) { reg = r; refreshPush(); }).catch(function () {});
+    navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'inbox-push') load(); });
+  }
+  function keyBytes(b) { var s = b.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; }
+  function setState(cls, t) { var el = $('n-state'); el.className = 'nstate ' + cls; el.textContent = t; }
+  function getSub() { return reg ? reg.pushManager.getSubscription() : Promise.resolve(null); }
+  function saveAll(sub) {
+    return Promise.all(active().map(function (k) { return rpc(SITES[k].save, siteArgs(k, { p_sub: sub.toJSON(), p_device: 'My Inbox (' + (isIOS ? 'iPhone' : 'phone') + ')' })).catch(function () { return false; }); }));
+  }
+  function refreshPush() {
+    if (!active().length) return;
+    if (!pushOK) {
+      setState('off', isIOS && !inApp ? 'Add My Inbox to your Home Screen (Share → Add to Home Screen), then open it from there to get alerts.' : 'This browser cannot receive alerts.');
+      $('nudge-t').textContent = isIOS && !inApp ? 'Add My Inbox to your Home Screen to get instant alerts.' : 'Alerts are not available here.';
+      $('b-nudge').textContent = 'Show me how'; $('nudge').classList.toggle('hide', !(isIOS && !inApp)); return;
+    }
+    if (Notification.permission === 'denied') { setState('off', 'Notifications are blocked: iPhone Settings → Notifications → My Inbox → Allow.'); $('nudge').classList.remove('hide'); return; }
+    getSub().then(function (sub) {
+      if (sub && Notification.permission === 'granted') { saveAll(sub); setState('on', '✓ Alerts are ON for ' + active().map(function (k) { return SITES[k].name; }).join(' and ') + '.'); $('nudge').classList.add('hide'); }
+      else { setState('off', 'Alerts are off on this device.'); $('nudge').classList.remove('hide'); }
+    });
+  }
+  function enable() {
+    var msg = $('n-msg');
+    if (!pushOK) { if (isIOS && !inApp) return installView(); msg.textContent = 'Alerts are not available in this browser.'; return; }
+    msg.textContent = 'Turning on…';
+    Notification.requestPermission().then(function (p) {
+      if (p !== 'granted') throw new Error('Notifications were not allowed.');
+      return reg || navigator.serviceWorker.ready;
+    }).then(function (r) {
+      reg = r; return r.pushManager.getSubscription().then(function (s) { return s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID) }); });
+    }).then(saveAll).then(function (res) {
+      if (!res.some(Boolean)) throw new Error('Could not save. Check your passwords in Sites.');
+      msg.textContent = 'Done! Sending a test alert…'; refreshPush(); return test();
+    }).catch(function (e) { msg.textContent = e.message; refreshPush(); if (window.Notification && Notification.permission !== 'denied') $('m-alerts').classList.remove('hide'); });
+  }
+  function test() {
+    var k = active()[0]; if (!k) return;
+    return fetch(SB + '/functions/v1/' + SITES[k].fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ test: true, pass: PW[k] }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { $('n-msg').textContent = r.ok ? 'Test sent (' + j.sent + ' of ' + j.devices + ' devices on ' + SITES[k].name + ').' : 'Test failed: ' + (j.error || r.status); }); })
+      .catch(function () { $('n-msg').textContent = 'Could not reach the alert service.'; });
+  }
+  $('b-on').addEventListener('click', enable);
+  $('b-test').addEventListener('click', function () { $('n-msg').textContent = 'Sending…'; test(); });
+  $('b-off').addEventListener('click', function () {
+    getSub().then(function (sub) { if (!sub) return;
+      return Promise.all(active().map(function (k) { return rpc(SITES[k].remove, siteArgs(k, { p_endpoint: sub.endpoint })).catch(function () {}); })).then(function () { return sub.unsubscribe(); });
+    }).then(function () { $('n-msg').textContent = 'Alerts turned off.'; refreshPush(); });
+  });
+  $('b-nudge').addEventListener('click', function () { if (isIOS && !inApp) return installView(); document.querySelector('[data-tab=alerts]').click(); enable(); });
+  $('m-allow').addEventListener('click', function () { $('m-alerts').classList.add('hide'); enable(); });
+  $('m-later').addEventListener('click', function () { $('m-alerts').classList.add('hide'); });
+
+  // ── Install ──
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; $('b-install').classList.remove('hide'); });
+  $('b-install').addEventListener('click', function () { if (deferred) deferred.prompt(); });
+  function installView() {
+    show('v-install');
+    if (isIOS) {
+      if (/CriOS|FxiOS|EdgiOS|GSA\//.test(navigator.userAgent) || /FBAN|FBAV|Instagram|WhatsApp/.test(navigator.userAgent)) { $('inst-hint').innerHTML = 'Please open this link in <b>Safari</b>.'; $('inst-hint').classList.remove('hide'); }
+      else { $('ios-steps').classList.remove('hide'); $('arrow').classList.remove('hide'); }
+    }
+  }
+  $('inst-skip').addEventListener('click', function (e) { e.preventDefault(); $('arrow').classList.add('hide'); history.replaceState(null, '', location.pathname + '?web=1'); loadPW(); active().length ? load() : show('v-login'); });
+
+  setInterval(function () { var a = document.activeElement; if (!document.hidden && !$('v-app').classList.contains('hide') && !(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) load(); }, 5 * 60 * 1000);
+  loadPW();
+  if (isIOS && !inApp && !/[?&]web\b/.test(location.search)) installView();
+  else if (active().length) load(); else show('v-login');
+})();
+</script>
+</body>
+</html>
