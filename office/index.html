@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#A47E22">
+<title>Office | Harmony Living House</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HLH Office">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#A47E22;--wine-d:#6f5516;--coral:#C9A23F;--rose:#E8CF86;--blush:#F6EDD3;--bg:#FBF8F1;--ink:#14181F;--ink2:#474E59;--ink3:#7b7f86;--line:#E8DEC6;
+--shadow:0 18px 50px -24px rgba(164,126,34,.35);--r:18px}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 "Jost",system-ui,sans-serif;color:var(--ink2);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--ink);margin:0}
+a{color:var(--wine)}
+button,input,select,textarea{font:inherit}
+.hide{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;color:var(--wine);padding:9px 15px;border-radius:999px;font-weight:600;font-size:.86rem;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(164,126,34,.5)}
+.btn.main{background:linear-gradient(135deg,#E3C46F 0%,#C9A23F 45%,#A47E22 100%);color:#fff;border:0}
+.btn.danger{color:#b42318;border-color:#f4c7c3;background:#fff6f5}
+.btn:disabled{opacity:.6;cursor:wait}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.inp{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.inp:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(201,162,63,.14)}
+textarea.inp{min-height:84px;resize:vertical}
+.msg{margin-top:12px;font-size:.88rem;padding:10px 14px;border-radius:12px}
+.msg.err{background:#fff1f0;color:#b42318}.msg.ok{background:#ecfdf3;color:#067647}
+
+/* Login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(800px 500px at 90% 0%,#F6EDD3,transparent 60%),radial-gradient(700px 500px at 0% 100%,#EFE6D2,transparent 60%),var(--bg)}
+.lcard{width:min(420px,100%);background:#fff;border-radius:26px;padding:36px 32px;box-shadow:var(--shadow);border:1px solid var(--line);text-align:center}
+.lcard img{height:110px;margin:0 auto 14px;display:block}
+.lcard h1{font-size:1.6rem;margin-bottom:4px}
+.lcard p{margin:0 0 22px;color:var(--ink3);font-size:.92rem}
+.lcard form{text-align:left}
+.lcard .btn{width:100%;justify-content:center;padding:13px}
+
+/* App */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,248,247,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{height:54px}
+.top .t{flex:1;min-width:180px}
+.top .t b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.2rem;color:var(--ink)}
+.top .t small{color:var(--ink3)}
+.top .acts{display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:0 6px 18px -14px rgba(164,126,34,.4)}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.9rem;font-weight:500;color:var(--wine);line-height:1.1}
+.stat span{font-size:.8rem;color:var(--ink3)}
+.stat.new b{color:var(--coral)}
+.tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{border:0;background:none;padding:10px 16px;font-weight:600;color:var(--ink3);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--wine);border-color:var(--coral)}
+.tab .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--coral);color:#fff;font-size:.72rem;line-height:19px;text-align:center}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink2);padding:6px 13px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer}
+.chip.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.bar .inp{max-width:280px;margin-left:auto;padding:8px 14px}
+.empty{background:#fff;border:1.5px dashed var(--rose);border-radius:var(--r);padding:40px 20px;text-align:center;color:var(--ink3)}
+.req{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px;box-shadow:0 6px 18px -14px rgba(164,126,34,.4)}
+.req.st-new{border-left:4px solid var(--coral)}
+.rh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.rh h3{font-size:1.25rem}
+.rh time{font-size:.8rem;color:var(--ink3)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+.b-new{background:#fff1f0;color:#c4320a}.b-contacted{background:#eff6ff;color:#1d4ed8}.b-toured{background:#ecfdf3;color:#067647}.b-closed{background:#f3f4f6;color:#6b7280}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 10px;font-size:.86rem}
+.meta b{color:var(--ink);font-weight:600}
+.quote{background:var(--blush);border-radius:12px;padding:10px 14px;font-size:.92rem;color:var(--ink);white-space:pre-wrap;margin-bottom:12px}
+.contact{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.edit{display:grid;grid-template-columns:180px 1fr auto;gap:10px;align-items:start;border-top:1px solid var(--line);padding-top:12px}
+.edit textarea{min-height:44px}
+.edit .acts{display:flex;gap:8px}
+.upd{font-size:.76rem;color:var(--ink3);margin-top:6px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 6px 18px -14px rgba(164,126,34,.4);margin-bottom:18px;max-width:720px}
+.panel h2{font-size:1.3rem;margin-bottom:4px}
+.panel p.d{margin:0 0 18px;color:var(--ink3);font-size:.9rem}
+.toggle{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--wine)}
+.setup{max-width:720px}
+.setup ol{padding-left:20px}.setup li{margin-bottom:8px}
+
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,24,31,.45);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
+.mcard{width:min(380px,100%);background:#fff;border-radius:24px;padding:30px 26px;text-align:center;box-shadow:var(--shadow)}
+.mcard .bell{font-size:2.4rem;animation:ring 1.2s ease 2}
+.mcard h2{font-size:1.5rem;margin:6px 0 8px}
+.mcard p{margin:0 0 20px;color:var(--ink3);font-size:.95rem}
+.mcard .btn{width:100%;justify-content:center;padding:13px;margin-top:8px}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(18deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+#b-install-big{width:100%;justify-content:center;padding:15px;font-size:1rem}
+.tips.batt{margin:0 0 16px;padding-left:22px;color:var(--ink);font-size:.95rem}
+.tips.batt li{margin-bottom:10px}
+.tips .sm{display:block;font-size:.8rem;color:var(--ink3)}
+.ios-steps{text-align:left;margin:6px 0 4px}
+.ios-step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:.98rem}
+.ios-step:last-child{border-bottom:0}
+.ios-step .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.ios-step svg{width:20px;height:20px;vertical-align:-4px;color:#007aff}
+.ios-arrow{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);font-size:2rem;color:var(--wine);animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.nstate{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:var(--blush);font-weight:600;color:var(--ink)}
+.nstate.on{background:#ecfdf3;color:#067647}.nstate.off{background:#fff6e6;color:#93370d}
+.nudge{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:18px;border-radius:14px;background:linear-gradient(135deg,#fff,#fff0f0);border:1px solid var(--rose);font-weight:600;color:var(--wine)}
+.nudge span{flex:1;min-width:180px}
+.tips{margin:0;padding-left:20px}.tips li{margin-bottom:6px}
+.req.flash{animation:flash 2.4s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px rgba(201,162,63,.45)}100%{box-shadow:0 6px 18px -14px rgba(164,126,34,.4)}}
+code{background:var(--blush);padding:2px 6px;border-radius:6px;font-size:.85em}
+@media (max-width:860px){.stats{grid-template-columns:repeat(3,1fr)}.edit{grid-template-columns:1fr}.bar .inp{max-width:none;margin-left:0}}
+@media (max-width:520px){.stats{grid-template-columns:repeat(5,1fr);gap:6px}.stat{padding:10px 4px;text-align:center}.stat b{font-size:1.35rem}.stat span{font-size:.62rem;line-height:1.2;display:block}.top img{height:44px}.top .acts .btn span{display:none}}
+</style>
+</head>
+<body>
+
+<!-- Install (opened from harmonylivinghouse.com/app) -->
+<section class="login hide" id="v-install">
+  <div class="lcard">
+    <img src="icon-192.png" alt="" style="height:96px;border-radius:24px;box-shadow:var(--shadow)">
+    <h1>HLH Office</h1>
+    <p>The Harmony Living House office app, with instant alerts for every new tour request.</p>
+    <button class="btn main" id="b-install-big" type="button" disabled>⤓ Install app</button>
+    <div class="ios-steps hide" id="ios-steps">
+      <div class="ios-step"><span class="n">1</span><span>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> in Safari's toolbar</span></div>
+      <div class="ios-step"><span class="n">2</span><span>Scroll down and tap <b>Add to Home Screen</b> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+      <div class="ios-step"><span class="n">3</span><span>Tap <b>Add</b>, then open <b>HLH Office</b> from your Home Screen and sign in</span></div>
+    </div>
+    <div class="msg ok hide" id="inst-ok"></div>
+    <div class="msg err hide" id="inst-hint"></div>
+    <p style="margin:18px 0 0"><a href="#" id="inst-skip" style="font-size:.88rem">Continue without installing</a></p>
+  </div>
+  <div class="ios-arrow hide" id="ios-arrow" aria-hidden="true">⬇</div>
+</section>
+
+<!-- Ask for alerts (only if the phone did not show its own pop-up) -->
+<div class="modal hide" id="m-alerts" role="dialog" aria-modal="true" aria-labelledby="m-alerts-h">
+  <div class="mcard">
+    <div class="bell">🔔</div>
+    <h2 id="m-alerts-h">Get instant alerts?</h2>
+    <p>We'll notify this phone the moment a family sends a tour request, even when the app is closed.</p>
+    <button class="btn main" id="m-allow" type="button">Allow alerts</button>
+    <button class="btn" id="m-later" type="button">Not now</button>
+  </div>
+</div>
+
+<!-- Battery tip (shown once, right after alerts are switched on) -->
+<div class="modal hide" id="m-batt" role="dialog" aria-modal="true" aria-labelledby="m-batt-h">
+  <div class="mcard" style="text-align:left">
+    <div class="bell" style="text-align:center">🔋</div>
+    <h2 id="m-batt-h" style="text-align:center">One last step: keep alerts instant</h2>
+    <p style="text-align:center">Phones can delay alerts to save battery. This takes 20 seconds:</p>
+    <ol class="tips batt">
+      <li>Press and hold the <b>Chrome</b> icon on your home screen, then tap <b>App info</b> (ⓘ).</li>
+      <li>Tap <b>Battery</b> <span class="sm">(Samsung: <b>Battery</b>; others: <b>App battery usage</b>)</span></li>
+      <li>Choose <b>Unrestricted</b> <span class="sm">(or turn off <b>Optimise battery usage</b>)</span></li>
+    </ol>
+    <button class="btn main" id="m-batt-done" type="button">Done</button>
+    <button class="btn" id="m-batt-later" type="button">Remind me later</button>
+  </div>
+</div>
+
+<!-- Login -->
+<section class="login hide" id="v-login">
+  <div class="lcard">
+    <img src="../harmony_living_house_logo.png" alt="Harmony Living House">
+    <h1>Harmony Office</h1>
+    <p>Tour requests and website settings for harmonylivinghouse.com</p>
+    <form id="f-login" autocomplete="on">
+      <label class="field"><span>Website password (PIN)</span><input class="inp" id="i-pass" type="password" autocomplete="current-password" required></label>
+      <label class="toggle" style="font-weight:500;font-size:.9rem"><input type="checkbox" id="i-keep" checked> Keep me signed in on this device</label>
+      <button class="btn main" type="submit">Sign in</button>
+      <div class="msg err hide" id="login-err"></div>
+    </form>
+  </div>
+</section>
+
+<!-- Setup needed -->
+<section class="login hide" id="v-setup">
+  <div class="lcard setup" style="text-align:left">
+    <img src="../harmony_living_house_logo.png" alt="Harmony Living House">
+    <h1 style="text-align:center">Almost ready</h1>
+    <p style="text-align:center">The alerts part of the database isn't set up yet. Run <code>supabase/harmony_office_setup.sql</code> in the Supabase SQL Editor, then refresh.</p>
+  </div>
+</section>
+
+<!-- App -->
+<div class="hide" id="v-app">
+  <header class="top"><div class="in">
+    <img src="../harmony_living_house_logo.png" alt="Harmony Living House">
+    <div class="t"><b>Office</b><small>Harmony Living House · website & tour requests</small></div>
+    <div class="acts">
+      <a class="btn" href="../" target="_blank" rel="noopener">↗ <span>View website</span></a>
+      <button class="btn" id="b-refresh" type="button">⟳ <span>Refresh</span></button>
+      <button class="btn" id="b-csv" type="button">⇩ <span>Export CSV</span></button>
+      <button class="btn" id="b-lock" type="button">🔒 <span>Sign out</span></button>
+    </div>
+  </div></header>
+  <main>
+    <div class="nudge hide" id="nudge">🔔 <span>Turn on instant alerts so you never miss a tour request.</span><button class="btn main" type="button" id="b-nudge">Turn on</button></div>
+    <div class="stats" id="stats"></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="requests" type="button">Tour requests<span class="n hide" id="n-new">0</span></button>
+      <button class="tab" data-tab="settings" type="button">Website settings</button>
+      <button class="tab" data-tab="alerts" type="button">🔔 Notifications</button>
+      <button class="tab" data-tab="account" type="button">Password</button>
+    </nav>
+
+    <section id="t-requests">
+      <div class="bar">
+        <div class="chips" id="chips"></div>
+        <input class="inp" id="i-search" type="search" placeholder="Search name, phone, email, message…">
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <section id="t-settings" class="hide">
+      <div class="panel">
+        <h2>Room availability</h2>
+        <p class="d">Shown as a small badge on the home and contact pages.</p>
+        <label class="field"><span>Status</span>
+          <select class="inp" id="s-avail">
+            <option value="accepting">Now accepting new residents</option>
+            <option value="limited">Limited availability, call us</option>
+            <option value="waitlist">Currently full, join our waitlist</option>
+            <option value="hidden">Don't show a badge</option>
+          </select></label>
+        <label class="field"><span>Short note (optional)</span><input class="inp" id="s-avail-note" maxlength="80" placeholder="e.g. 1 private room open"></label>
+        <button class="btn main" id="b-avail" type="button">Save availability</button>
+        <div class="upd" id="u-avail"></div>
+      </div>
+      <div class="panel">
+        <h2>Announcement bar</h2>
+        <p class="d">A short message across the top of every page, for example "A private room is available from January 2027".</p>
+        <label class="toggle"><input type="checkbox" id="s-ann-on"> Show the announcement on the website</label>
+        <label class="field"><span>Message (max 160 characters)</span><input class="inp" id="s-ann" maxlength="160"></label>
+        <button class="btn main" id="b-ann" type="button">Save announcement</button>
+        <div class="upd" id="u-ann"></div>
+      </div>
+    </section>
+
+    <section id="t-alerts" class="hide">
+      <div class="panel">
+        <h2>Instant alerts on this phone</h2>
+        <p class="d">Get a notification the moment a family sends a tour request, even when this app is closed.</p>
+        <div class="nstate" id="n-state">Checking…</div>
+        <div class="bar" style="margin:14px 0 0">
+          <button class="btn main" id="b-push-on" type="button">🔔 Turn on alerts for this phone</button>
+          <button class="btn" id="b-push-test" type="button">Send a test alert</button>
+          <button class="btn danger" id="b-push-off" type="button">Turn off on this phone</button>
+        </div>
+        <div class="upd" id="n-msg"></div>
+      </div>
+      <div class="panel">
+        <h2>Install the app</h2>
+        <p class="d">Install the back office on the phone's home screen so it opens like a normal app.</p>
+        <button class="btn main hide" id="b-install" type="button">⤓ Install app</button>
+        <ol class="tips" id="install-tips">
+          <li><b>iPhone:</b> open this page in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
+          <li><b>Android:</b> open it in <b>Chrome</b>, tap <b>⋮</b>, then <b>Install app</b>.</li>
+          <li>Open <b>HLH Office</b> from the home screen, sign in, then turn on alerts above.</li>
+        </ol>
+        <p class="d" style="margin-top:14px"><b>For alerts to arrive instantly, every time</b>, let Chrome run without battery limits.</p>
+        <button class="btn" id="b-batt" type="button">🔋 Show me how</button>
+      </div>
+    </section>
+
+    <section id="t-account" class="hide">
+      <div class="panel">
+        <h2>Change the website password (PIN)</h2>
+        <p class="d">At least 6 characters. This also changes the PIN used in the staff portal's Website section.</p>
+        <label class="field"><span>Current password</span><input class="inp" id="p-old" type="password" autocomplete="current-password"></label>
+        <label class="field"><span>New password</span><input class="inp" id="p-new" type="password" autocomplete="new-password"></label>
+        <label class="field"><span>Repeat new password</span><input class="inp" id="p-new2" type="password" autocomplete="new-password"></label>
+        <button class="btn main" id="b-pass" type="button">Change password</button>
+        <div class="msg hide" id="pass-msg"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var SB_URL = 'https://gkmvglzjrsneqkrlvohp.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdrbXZnbHpqcnNuZXFrcmx2b2hwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2OTU0NTMsImV4cCI6MjA5MDI3MTQ1M30.bcGB06-v9xmJmgkY-4KbnHPgi13qP7_ng-BJHifd0UY';
+  var VAPID_PUBLIC = 'BJnZTf6_V48lPVsUrthHwM8UKEX_6pHxlySY7lKwuziUCXMDHB_bSLoVfderQX8-AR1d9gBMhHWM7UG37bWISZE';
+  var KEY = 'hlh_office_pin';
+  var STATUS = { new: 'New', contacted: 'Contacted', toured: 'Toured', closed: 'Closed' };
+  var AVAIL = { accepting: 'Now accepting new residents', limited: 'Limited availability, call us', waitlist: 'Currently full, join our waitlist', hidden: "Don't show a badge" };
+  var items = [], settings = {}, filter = 'all', q = '';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var store = { get: function () { try { return sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || ''; } catch (e) { return ''; } },
+    set: function (p, keep) { try { sessionStorage.setItem(KEY, p); if (keep) localStorage.setItem(KEY, p); else localStorage.removeItem(KEY); } catch (e) {} },
+    clear: function () { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch (e) {} } };
+  var pass = function () { return store.get(); };
+  var when = function (iso) { return new Date(iso).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' (WA time)'; };
+  var digits = function (p) { var d = String(p || '').replace(/\D/g, ''); return d.length === 10 ? '1' + d : d; };
+
+  function api(path, body, method) {
+    return fetch(SB_URL + '/rest/v1/' + path, {
+      method: method || 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) { var e = new Error((j && (j.message || j.hint)) || ('Request failed (' + r.status + ')')); e.status = r.status; e.code = j && j.code; throw e; }
+        return j;
+      });
+    });
+  }
+  var rpc = function (fn, args) { return api('rpc/' + fn, args); };
+  var missing = function (e) { return e && (e.status === 404 || /PGRST202|42883|42P01/.test(e.code || '') || /Could not find|does not exist|schema cache/i.test(e.message)); };
+
+  function show(v) { ['v-install', 'v-login', 'v-setup', 'v-app'].forEach(function (x) { $(x).classList.toggle('hide', x !== v); }); }
+
+  function loginView(err) {
+    show('v-login');
+    $('login-err').textContent = err || ''; $('login-err').classList.toggle('hide', !err);
+    setTimeout(function () { $('i-pass').focus(); }, 50);
+  }
+
+  $('f-login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var p = $('i-pass').value, b = this.querySelector('button');
+    if (!p) return;
+    b.disabled = true;
+    // Ask for notification permission inside this tap, so the phone shows its own pop-up right away
+    var permAsk = (pushSupported && Notification.permission === 'default') ? Notification.requestPermission().catch(function () { return 'default'; }) : Promise.resolve(window.Notification ? Notification.permission : 'denied');
+    window.__permAsk = permAsk;
+    rpc('web_admin_check', { p_pin: p }).then(function (r) {
+      if (r === true || r === 'ok') {
+        store.set(p, $('i-keep').checked); $('i-pass').value = ''; load();
+        permAsk.then(function (perm) {
+          if (perm === 'granted') autoEnable();
+          else if (perm === 'default' && pushSupported) $('m-alerts').classList.remove('hide');
+        });
+      }
+      else loginView('That password is not correct. After 5 wrong tries, sign-in locks for 30 minutes.');
+    }).catch(function (e) { if (missing(e)) show('v-setup'); else loginView(e.message); })
+      .then(function () { b.disabled = false; });
+  });
+
+  function load() {
+    if (!pass()) return loginView();
+    show('v-app');
+    $('list').innerHTML = '<div class="empty">Loading…</div>';
+    Promise.all([
+      rpc('web_list_inquiries', { p_pin: pass() }),
+      api('website_settings?select=key,value', null, 'GET'),
+      rpc('web_admin_check', { p_pin: pass() })
+    ]).then(function (res) {
+      if (!(res[2] === true || res[2] === 'ok')) { store.clear(); return loginView('Please sign in again.'); }
+      items = res[0] || [];
+      settings = {}; (res[1] || []).forEach(function (r) { settings[r.key] = r.value || ''; });
+      render(); renderSettings(); refreshPush(); setTimeout(focusHash, 60);
+      try {
+        if (pushSupported && Notification.permission === 'default' && !window.__permAsk && !sessionStorage.getItem('pg_asked')) {
+          sessionStorage.setItem('pg_asked', '1'); $('m-alerts').classList.remove('hide');
+        }
+      } catch (e) {}
+    }).catch(function (e) { if (missing(e)) show('v-setup'); else { $('list').innerHTML = '<div class="empty">Could not load: ' + esc(e.message) + '</div>'; } });
+  }
+
+  function counts() {
+    var c = { all: items.length, new: 0, contacted: 0, toured: 0, closed: 0 };
+    items.forEach(function (i) { c[i.status] = (c[i.status] || 0) + 1; });
+    return c;
+  }
+
+  function render() {
+    var c = counts();
+    $('stats').innerHTML = [['new', 'New requests'], ['contacted', 'Contacted'], ['toured', 'Toured'], ['closed', 'Closed'], ['all', 'All time']]
+      .map(function (s) { return '<div class="stat ' + s[0] + '"><b>' + c[s[0]] + '</b><span>' + s[1] + '</span></div>'; }).join('');
+    $('n-new').textContent = c.new; $('n-new').classList.toggle('hide', !c.new);
+    document.title = (c.new ? '(' + c.new + ') ' : '') + 'Office | Harmony Living House';
+    $('chips').innerHTML = [['all', 'All']].concat(Object.keys(STATUS).map(function (k) { return [k, STATUS[k]]; }))
+      .map(function (f) { return '<button type="button" class="chip' + (filter === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + ' (' + c[f[0]] + ')</button>'; }).join('');
+    var t = q.toLowerCase();
+    var list = items.filter(function (i) {
+      if (filter !== 'all' && i.status !== filter) return false;
+      if (!t) return true;
+      return [i.name, i.phone, i.email, i.message, i.staff_notes, i.interest, i.inquiring_for].join(' ').toLowerCase().indexOf(t) > -1;
+    });
+    if (!list.length) {
+      $('list').innerHTML = '<div class="empty">' + (items.length ? 'No requests match this filter.' : 'No requests yet. When someone fills in the form on the website, it will appear here.') + '</div>';
+      return;
+    }
+    $('list').innerHTML = list.map(function (i) {
+      var first = String(i.name || '').split(' ')[0];
+      var wa = digits(i.phone) ? 'https://wa.me/' + digits(i.phone) + '?text=' + encodeURIComponent('Hi ' + first + ', this is Harmony Living House. Thank you for your tour request!') : '';
+      var mail = i.email ? 'mailto:' + encodeURIComponent(i.email) + '?subject=' + encodeURIComponent('Your tour request – Harmony Living House') + '&body=' + encodeURIComponent('Hi ' + first + ',\n\nThank you for reaching out to Harmony Living House. We would love to show you our home.\n\nWarm regards,\nHarmony Living House Adult Family Home\n120 Newaukum Village Dr, Chehalis, WA 98532\n(951) 446-7774') : '';
+      var meta = [['Phone', i.phone], ['Email', i.email], ['For', i.inquiring_for], ['Interest', i.interest], ['Preferred tour time', i.preferred_time]]
+        .filter(function (m) { return m[1]; }).map(function (m) { return '<span>' + m[0] + ': <b>' + esc(m[1]) + '</b></span>'; }).join('');
+      return '<article class="req st-' + esc(i.status) + '" data-id="' + esc(i.id) + '">' +
+        '<div class="rh"><h3>' + esc(i.name) + '<span class="badge b-' + esc(i.status) + '">' + (STATUS[i.status] || esc(i.status)) + '</span></h3><time>' + when(i.created_at) + '</time></div>' +
+        '<div class="meta">' + meta + '</div>' +
+        (i.message ? '<div class="quote">' + esc(i.message) + '</div>' : '') +
+        '<div class="contact">' +
+          (i.phone ? '<a class="btn" href="tel:+' + digits(i.phone) + '">📞 Call</a><a class="btn" href="sms:+' + digits(i.phone) + '">💬 Text</a>' : '') +
+          (wa ? '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">💬 WhatsApp</a>' : '') +
+          (mail ? '<a class="btn" href="' + mail + '">✉ Email</a>' : '') +
+        '</div>' +
+        '<div class="edit">' +
+          '<select class="inp e-status">' + Object.keys(STATUS).map(function (k) { return '<option value="' + k + '"' + (k === i.status ? ' selected' : '') + '>' + STATUS[k] + '</option>'; }).join('') + '</select>' +
+          '<textarea class="inp e-notes" placeholder="Private notes (only visible here)">' + esc(i.staff_notes || '') + '</textarea>' +
+          '<div class="acts"><button class="btn main e-save" type="button">Save</button><button class="btn danger e-del" type="button">Delete</button></div>' +
+        '</div>' +
+        (i.handled_at ? '<div class="upd">Last updated ' + when(i.handled_at) + (i.handled_by ? ' by ' + esc(i.handled_by) : '') + '</div>' : '') +
+      '</article>';
+    }).join('');
+  }
+
+  $('chips').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { filter = b.getAttribute('data-f'); render(); } });
+  $('i-search').addEventListener('input', function () { q = this.value.trim(); render(); });
+
+  $('list').addEventListener('click', function (e) {
+    var card = e.target.closest('.req'); if (!card) return;
+    var id = card.getAttribute('data-id'), item = items.filter(function (x) { return String(x.id) === id; })[0];
+    if (e.target.closest('.e-save')) {
+      var st = card.querySelector('.e-status').value, notes = card.querySelector('.e-notes').value.trim();
+      rpc('web_update_inquiry', { p_pin: pass(), p_id: id, p_status: st, p_notes: notes || null, p_by: 'Owner' }).then(function (ok) {
+        if (!ok) throw new Error('Not saved. Please sign in again.');
+        item.status = st; item.staff_notes = notes; item.handled_at = new Date().toISOString(); item.handled_by = 'Owner'; render();
+      }).catch(function (err) { alert(err.message); });
+    }
+    if (e.target.closest('.e-del')) {
+      if (!confirm('Delete the request from ' + item.name + '? This cannot be undone.')) return;
+      rpc('web_delete_inquiry', { p_pin: pass(), p_id: id }).then(function (ok) {
+        if (!ok) throw new Error('Not deleted. Please sign in again.');
+        items = items.filter(function (x) { return String(x.id) !== id; }); render();
+      }).catch(function (err) { alert(err.message); });
+    }
+  });
+
+  // Settings
+  function renderSettings() {
+    $('s-avail').value = AVAIL[settings.availability_status] ? settings.availability_status : 'accepting';
+    $('s-avail-note').value = settings.availability_note || '';
+    $('s-ann-on').checked = settings.announcement_enabled === 'true';
+    $('s-ann').value = settings.announcement_text || '';
+  }
+  function saveSettings(pairs, out) {
+    out.textContent = 'Saving…';
+    Promise.all(pairs.map(function (p) { return rpc('web_set_setting', { p_pin: pass(), p_key: p[0], p_value: p[1], p_by: 'Owner' }); }))
+      .then(function (r) {
+        if (r.some(function (x) { return !x; })) throw new Error('Not saved. Please sign in again.');
+        pairs.forEach(function (p) { settings[p[0]] = p[1]; });
+        out.textContent = 'Saved. The website shows the change on the next page load.';
+      }).catch(function (err) { out.textContent = err.message; });
+  }
+  $('b-avail').addEventListener('click', function () { saveSettings([['availability_status', $('s-avail').value], ['availability_note', $('s-avail-note').value.trim()]], $('u-avail')); });
+  $('b-ann').addEventListener('click', function () {
+    var on = $('s-ann-on').checked, txt = $('s-ann').value.trim();
+    if (on && !txt) { $('u-ann').textContent = 'Please write a message first.'; return; }
+    saveSettings([['announcement_text', txt], ['announcement_enabled', on ? 'true' : 'false']], $('u-ann'));
+  });
+
+  // Password
+  $('b-pass').addEventListener('click', function () {
+    var m = $('pass-msg'), o = $('p-old').value, n = $('p-new').value, n2 = $('p-new2').value;
+    var say = function (t, ok) { m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); };
+    if (n.length < 6) return say('The new password needs at least 6 characters.');
+    if (n !== n2) return say("The new passwords don't match.");
+    rpc('web_change_pin', { p_pin: o, p_new_pin: n }).then(function (ok) {
+      if (!ok) return say('Current password is not correct.');
+      store.set(n, !!localStorage.getItem(KEY)); $('p-old').value = $('p-new').value = $('p-new2').value = '';
+      say('Password changed.', true);
+    }).catch(function (err) { say(err.message); });
+  });
+
+  // Tabs, toolbar
+  document.querySelector('.tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab'); if (!b) return;
+    document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t === b); });
+    ['requests', 'settings', 'alerts', 'account'].forEach(function (k) { $('t-' + k).classList.toggle('hide', k !== b.getAttribute('data-tab')); });
+  });
+  $('b-refresh').addEventListener('click', load);
+  $('b-lock').addEventListener('click', function () { store.clear(); items = []; loginView(); });
+  $('b-csv').addEventListener('click', function () {
+    var cols = ['created_at', 'name', 'phone', 'email', 'inquiring_for', 'interest', 'preferred_time', 'message', 'status', 'staff_notes', 'handled_by'];
+    var csv = [cols.join(',')].concat(items.map(function (i) {
+      return cols.map(function (c) { return '"' + String(i[c] == null ? '' : i[c]).replace(/"/g, '""') + '"'; }).join(',');
+    })).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+    a.download = 'harmony-tour-requests-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  setInterval(function () { var a = document.activeElement; if (pass() && !document.hidden && !$('v-app').classList.contains('hide') && !(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) load(); }, 5 * 60 * 1000);
+
+  // ── Push alerts ──
+  var swReg = null;
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inApp = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var pushSupported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && (!isIOS || inApp);
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(function (r) { swReg = r; refreshPush(); }).catch(function () { refreshPush(); });
+    navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'harmony-push' && pass()) load(); });
+  }
+  function keyBytes(b64) { var s = b64.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var raw = atob(s), a = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i); return a; }
+  function deviceName() { var ua = navigator.userAgent; var m = ua.match(/Android [\d.]+; ([^;)]+)/); return (m ? m[1].replace(/ Build.*/, '') : (/iPhone|iPad/.test(ua) ? 'iPhone/iPad' : /Windows/.test(ua) ? 'Windows PC' : /Mac/.test(ua) ? 'Mac' : 'Device')).slice(0, 60); }
+  function getSub() { return swReg ? swReg.pushManager.getSubscription() : Promise.resolve(null); }
+  function saveSub(sub) { return rpc('harmony_save_push', { p_pin: pass(), p_sub: sub.toJSON(), p_device: deviceName() }); }
+  function setState(cls, text) { var el = $('n-state'); el.className = 'nstate ' + cls; el.textContent = text; }
+  function refreshPush() {
+    if (!pass()) return;
+    if (!pushSupported) {
+      if (isIOS && !inApp) { setState('off', 'On iPhone, alerts work in the installed app: tap Share, then Add to Home Screen, and open HLH Office from your Home Screen.'); $('nudge').querySelector('span').textContent = 'Add HLH Office to your Home Screen to get instant alerts.'; $('b-nudge').textContent = 'Show me how'; $('nudge').classList.remove('hide'); }
+      else { setState('off', 'This browser cannot receive alerts. Use Safari on iPhone or Chrome on Android.'); $('nudge').classList.add('hide'); }
+      return;
+    }
+    if (Notification.permission === 'denied') { setState('off', isIOS ? 'Notifications are blocked. Open iPhone Settings → Notifications → HLH Office and turn on Allow Notifications.' : 'Notifications are blocked. Allow them in the phone settings for Chrome / HLH Office, then reload.'); $('nudge').classList.remove('hide'); return; }
+    getSub().then(function (sub) {
+      if (sub && Notification.permission === 'granted') {
+        saveSub(sub).catch(function () {});   // keep the server copy fresh every time the app opens
+        setState('on', '✓ Alerts are ON for this phone.'); $('nudge').classList.add('hide');
+        if (!window.__battChecked) { window.__battChecked = 1; setTimeout(function () { if ($('m-alerts').classList.contains('hide')) battTip(); }, 1500); }
+      } else { setState('off', 'Alerts are off on this phone.'); $('nudge').classList.remove('hide'); }
+      rpc('harmony_push_count', { p_pin: pass() }).then(function (n) { if (n != null) $('n-msg').textContent = n === 1 ? '1 device receives alerts.' : n + ' devices receive alerts.'; }).catch(function () {});
+    });
+  }
+  function enablePush() {
+    var msg = $('n-msg');
+    if (!pushSupported) { if (isIOS && !inApp) { installView(); return; } msg.textContent = 'Use Safari on iPhone (installed to the Home Screen) or Chrome on Android.'; return; }
+    msg.textContent = 'Turning on…';
+    Notification.requestPermission().then(function (perm) {
+      if (perm !== 'granted') throw new Error('Notifications were not allowed. Tap Allow when the phone asks.');
+      return (swReg ? Promise.resolve(swReg) : navigator.serviceWorker.ready);
+    }).then(function (r) {
+      swReg = r;
+      return r.pushManager.getSubscription().then(function (s) { return s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID_PUBLIC) }); });
+    }).then(function (sub) { return saveSub(sub); })
+      .then(function (ok) { if (!ok) throw new Error('Could not save. Please sign in again.'); msg.textContent = 'Done! Sending a test alert…'; refreshPush(); setTimeout(battTip, 2500); return testPush(); })
+      .catch(function (e) { msg.textContent = e.message; refreshPush(); if (window.Notification && Notification.permission !== 'denied') $('m-alerts').classList.remove('hide'); });
+  }
+  function testPush() {
+    var msg = $('n-msg');
+    return fetch(SB_URL + '/functions/v1/harmony-push', { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ test: true, pass: pass() }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j, status: r.status }; }); })
+      .then(function (x) {
+        if (x.status === 404) msg.textContent = 'The alert service is not set up yet (Supabase Edge Function "harmony-push").';
+        else if (!x.ok) msg.textContent = 'Test failed: ' + (x.j.error || x.status);
+        else msg.textContent = 'Test sent to ' + x.j.sent + ' of ' + x.j.devices + ' device(s). It should appear in a few seconds.';
+      }).catch(function () { msg.textContent = 'Could not reach the alert service.'; });
+  }
+  // Called after sign-in when permission was granted: subscribe silently, then send a test alert
+  function autoEnable() {
+    getSub().then(function (sub) { if (!sub) enablePush(); else saveSub(sub).then(refreshPush); });
+  }
+  function battTip(force) {
+    try { if (!force && (localStorage.getItem('pg_batt') === 'done' || !/Android/i.test(navigator.userAgent))) return; } catch (e) {}
+    $('m-batt').classList.remove('hide');
+  }
+  $('m-batt-done').addEventListener('click', function () { try { localStorage.setItem('pg_batt', 'done'); } catch (e) {} $('m-batt').classList.add('hide'); });
+  $('m-batt-later').addEventListener('click', function () { $('m-batt').classList.add('hide'); });
+  $('b-batt').addEventListener('click', function () { battTip(true); });
+  $('m-allow').addEventListener('click', function () { $('m-alerts').classList.add('hide'); enablePush(); });
+  $('m-later').addEventListener('click', function () { $('m-alerts').classList.add('hide'); });
+  $('b-push-on').addEventListener('click', enablePush);
+  $('b-nudge').addEventListener('click', function () { if (isIOS && !inApp) return installView(); document.querySelector('[data-tab=alerts]').click(); enablePush(); });
+  $('b-push-test').addEventListener('click', function () { $('n-msg').textContent = 'Sending…'; testPush(); });
+  $('b-push-off').addEventListener('click', function () {
+    getSub().then(function (sub) {
+      if (!sub) return refreshPush();
+      return rpc('harmony_remove_push', { p_pin: pass(), p_endpoint: sub.endpoint }).then(function () { return sub.unsubscribe(); }).then(function () { $('n-msg').textContent = 'Alerts turned off on this phone.'; refreshPush(); });
+    }).catch(function (e) { $('n-msg').textContent = e.message; });
+  });
+
+  // ── Install prompt (Android Chrome) ──
+  var deferredInstall = null;
+  var wantsInstall = /[?&]install\b/.test(location.search) && !inApp;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferredInstall = e; $('b-install').classList.remove('hide');
+    var big = $('b-install-big'); big.disabled = false; $('inst-hint').classList.add('hide');
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredInstall = null;
+    $('b-install-big').classList.add('hide'); $('inst-skip').parentNode.classList.add('hide');
+    var ok = $('inst-ok'); ok.innerHTML = '<b>Installed!</b> Open <b>HLH Office</b> from your home screen and sign in.'; ok.classList.remove('hide');
+  });
+  $('b-install-big').addEventListener('click', function () {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function (c) { if (c.outcome !== 'accepted') { $('inst-hint').textContent = 'No problem. Tap Install app whenever you are ready.'; $('inst-hint').classList.remove('hide'); } });
+  });
+  $('inst-skip').addEventListener('click', function (e) { e.preventDefault(); $('ios-arrow').classList.add('hide'); history.replaceState(null, '', location.pathname + '?web=1'); wantsInstall = false; pass() ? load() : loginView(); });
+  function installView() {
+    show('v-install');
+    if (isIOS) {
+      $('b-install-big').classList.add('hide');
+      var ua2 = navigator.userAgent;
+      if (inApp) { $('inst-ok').innerHTML = '✓ Installed. You are using the app.'; $('inst-ok').classList.remove('hide'); }
+      else if (/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua2) || /FBAN|FBAV|Instagram|WhatsApp/.test(ua2)) { $('inst-hint').innerHTML = 'Please open this link in <b>Safari</b> to install the app.'; $('inst-hint').classList.remove('hide'); }
+      else { $('ios-steps').classList.remove('hide'); if (!/iPad/.test(ua2)) $('ios-arrow').classList.remove('hide'); }
+      return;
+    }
+    setTimeout(function () {
+      if (deferredInstall) return;
+      var h = $('inst-hint'), ua = navigator.userAgent;
+      h.innerHTML = !/Android/i.test(ua) ? 'Please open this link on the Android phone.'
+        : !/Chrome\//.test(ua) || /SamsungBrowser|EdgA|OPR|Firefox/.test(ua) ? 'Please open this link in <b>Chrome</b>.'
+        : 'Already installed? Open <b>HLH Office</b> from your home screen. Otherwise tap <b>⋮</b> (top right), then <b>Install app</b>.';
+      h.classList.remove('hide');
+    }, 2500);
+  }
+  $('b-install').addEventListener('click', function () { if (deferredInstall) { deferredInstall.prompt(); deferredInstall.userChoice.then(function () { deferredInstall = null; $('b-install').classList.add('hide'); }); } });
+  if (inApp) { $('install-tips').innerHTML = '<li>✓ Installed. You are using the app.</li>'; }
+
+  // Open the request a notification pointed to
+  function focusHash() {
+    var m = location.hash.match(/^#req-([A-Za-z0-9-]+)/); if (!m) return;
+    var el = document.querySelector('.req[data-id="' + m[1] + '"]');
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); history.replaceState(null, '', location.pathname); }
+  }
+  window.addEventListener('hashchange', function () { if (pass()) load(); });
+
+  if (isIOS && !inApp && !/[?&]web\b/.test(location.search)) wantsInstall = true;
+  wantsInstall ? installView() : (pass() ? load() : loginView());
+})();
+</script>
+</body>
+</html>
