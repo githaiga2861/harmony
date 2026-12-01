@@ -194,22 +194,14 @@
 
   /* ═══ Christmas season extras ═══ */
   if (document.documentElement.classList.contains('xmas')) {
-    var COLORS = ['#E53935', '#F4C430', '#2E9E5B', '#3B82F6', '#EC4899', '#FF8A3D'];
-    function fairy(host, where) {
+    /* Fairy lights: fine scalloped wire, small bulbs that light up one after another (chasing) */
+    var COLORS = ['#e23b3b', '#2e9e5b', '#f2c14e', '#3f8fe0'];
+    function fairy(host) {
       if (!host) return;
       var f = document.createElement('div'); f.className = 'fairy'; f.setAttribute('aria-hidden', 'true');
-      var w = host.clientWidth || window.innerWidth, n = Math.max(10, Math.round(w / 46)), sag = 9;
-      var d = 'M0 4';
-      for (var i = 0; i < n; i++) { var x0 = (i / n) * 100, x1 = ((i + 1) / n) * 100; d += ' Q' + ((x0 + x1) / 2) + ' ' + (4 + sag) + ' ' + x1 + ' 4'; }
-      f.innerHTML = '<svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="' + d + '" vector-effect="non-scaling-stroke"/></svg>';
-      for (var j = 0; j < n; j++) {
-        var b = document.createElement('span'); b.className = 'bulb';
-        b.style.left = ((j + 0.5) / n * 100) + '%'; b.style.top = (4 + sag * 0.5) + 'px';
-        b.style.setProperty('--c', COLORS[j % COLORS.length]);
-        b.style.setProperty('--dl', (-(j * 0.37) % 2.4).toFixed(2) + 's');
-        b.style.setProperty('--t', (1.8 + (j % 4) * 0.35).toFixed(2) + 's');
-        f.appendChild(b);
-      }
+      var n = Math.ceil(Math.max(window.screen.width || 0, window.innerWidth, 1400) / 30), h = '';
+      for (var i = 0; i < n; i++) h += '<i style="--c:' + COLORS[i % COLORS.length] + ';--dl:' + (((i * 0.12) % 3) - 3).toFixed(2) + 's"></i>';
+      f.innerHTML = h;
       host.appendChild(f);
     }
     fairy(document.querySelector('.site-header'));
