@@ -85,7 +85,8 @@ export async function sendPush(sub, payload, vapid) {
     },
     body,
   });
-  return res.status;
+  const text = res.ok ? '' : await res.text().catch(() => '');
+  return { status: res.status, text };
 }
 
 // ── HTTP handler (Supabase / Deno) ──────────────────────────────────
@@ -131,15 +132,19 @@ export async function handle(req) {
   const sr = await rest('harmony_push_subs?select=endpoint,sub');
   const subs = await sr.json().catch(() => []);
   let sent = 0, removed = 0, failed = 0;
+  const errors = [];
   await Promise.all((Array.isArray(subs) ? subs : []).map(async (s) => {
+    let host = '';
+    try { host = new URL(s.endpoint).host; } catch (_) {}
     try {
-      const status = await sendPush(s.sub, payload, vapid);
+      const r = await sendPush(s.sub, payload, vapid);
+      const status = r.status;
       if (status >= 200 && status < 300) sent++;
       else if (status === 404 || status === 410) { removed++; await rest('harmony_push_subs?endpoint=eq.' + encodeURIComponent(s.endpoint), { method: 'DELETE' }); }
-      else failed++;
-    } catch (_) { failed++; }
+      else { failed++; errors.push({ host, status, reason: String(r.text || '').slice(0, 200) }); }
+    } catch (e) { failed++; errors.push({ host, status: 0, reason: String(e && e.message || e).slice(0, 200) }); }
   }));
-  return json({ sent, removed, failed, devices: Array.isArray(subs) ? subs.length : 0 });
+  return json({ sent, removed, failed, devices: Array.isArray(subs) ? subs.length : 0, errors });
 }
 
 if (typeof Deno !== 'undefined' && Deno.serve) Deno.serve(handle);

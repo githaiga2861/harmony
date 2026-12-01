@@ -555,7 +555,7 @@ code{background:var(--blush);padding:2px 6px;border-radius:6px;font-size:.85em}
       .then(function (x) {
         if (x.status === 404) msg.textContent = 'The alert service is not set up yet (Supabase Edge Function "harmony-push").';
         else if (!x.ok) msg.textContent = 'Test failed: ' + (x.j.error || x.status);
-        else msg.textContent = 'Test sent to ' + x.j.sent + ' of ' + x.j.devices + ' device(s). It should appear in a few seconds.';
+        else msg.textContent = 'Test sent to ' + x.j.sent + ' of ' + x.j.devices + ' device(s).' + (x.j.errors && x.j.errors.length ? ' Problem: ' + x.j.errors.map(function (e) { return e.host + ' ' + e.status + ' ' + e.reason; }).join(' | ') : ' It should appear in a few seconds.');
       }).catch(function () { msg.textContent = 'Could not reach the alert service.'; });
   }
   // Called after sign-in when permission was granted: subscribe silently, then send a test alert
