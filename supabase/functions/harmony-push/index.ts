@@ -80,7 +80,6 @@ export async function sendPush(sub, payload, vapid) {
       'Content-Encoding': 'aes128gcm',
       'TTL': String(7 * 24 * 3600),
       'Urgency': 'high',
-      'Topic': (payload.tag || 'harmony').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32),
       'Authorization': await vapidAuth(sub.endpoint, vapid.publicKey, vapid.privateKey, vapid.subject),
     },
     body,
