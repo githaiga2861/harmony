@@ -2,6 +2,82 @@
  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdrbXZnbHpqcnNuZXFrcmx2b2hwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2OTU0NTMsImV4cCI6MjA5MDI3MTQ1M30.bcGB06-v9xmJmgkY-4KbnHPgi13qP7_ng-BJHifd0UY';
  const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+// ══════════════════════════════════
+// DATABASE SAFETY LAYER
+// 1. Reads: Supabase returns at most 1000 rows per request. Any list read
+//    without its own limit is completed page by page, so totals, notes and
+//    reports never silently miss older records as the data grows.
+// 2. Writes: failed saves are reported (see app-core.js) instead of showing
+//    "saved", and short-lived read caches are cleared after every write.
+// ══════════════════════════════════
+const DB_PAGE = 1000;
+const READ_DEDUPE_MS = 2000; // identical reads fired together share one request
+const readCache = new Map();
+window.__dbWriteListeners = [];
+window.__dbTableVersion = {};
+(function patchDb() {
+  const origFrom = db.from.bind(db);
+  function notifyWrite(table, res) {
+    window.__dbTableVersion[table] = (window.__dbTableVersion[table] || 0) + 1;
+    readCache.clear();
+    window.__dbWriteListeners.forEach(fn => { try { fn(table, res); } catch (e) {} });
+  }
+  function wrapThen(fb, onResult) {
+    const origThen = fb.then.bind(fb);
+    fb.then = (resolve, reject) => origThen(r => onResult(r)).then(resolve, reject);
+    return fb;
+  }
+  async function completePages(fb, first) {
+    try {
+      if (!first || first.error || !Array.isArray(first.data) || first.data.length < DB_PAGE) return first;
+      const url = new URL(fb.url.toString());
+      if (url.searchParams.has('limit') || url.searchParams.has('offset')) return first;
+      const all = first.data.slice();
+      for (let offset = all.length; offset < 200000; offset += DB_PAGE) {
+        url.searchParams.set('offset', String(offset));
+        url.searchParams.set('limit', String(DB_PAGE));
+        const resp = await fetch(url.toString(), { method: 'GET', headers: fb.headers });
+        if (!resp.ok) break;
+        const page = await resp.json();
+        if (!Array.isArray(page) || !page.length) break;
+        all.push(...page);
+        if (page.length < DB_PAGE) break;
+      }
+      return Object.assign({}, first, { data: all });
+    } catch (e) { return first; }
+  }
+  db.from = function (table) {
+    const qb = origFrom(table);
+    const origSelect = qb.select.bind(qb);
+    qb.select = (...args) => {
+      const fb = origSelect(...args);
+      if (fb.method !== 'GET') return fb;
+      const origThen = fb.then.bind(fb);
+      fb.then = (resolve, reject) => {
+        const accept = fb.headers && fb.headers.get ? (fb.headers.get('Accept') || '') : '';
+        const key = table + '|' + fb.url.toString() + '|' + accept;
+        const ver = window.__dbTableVersion[table] || 0;
+        const hit = readCache.get(key);
+        let p;
+        if (hit && hit.ver === ver && Date.now() - hit.at < READ_DEDUPE_MS) {
+          p = hit.p;
+        } else {
+          p = origThen(r => accept.includes('vnd.pgrst.object') ? r : completePages(fb, r));
+          readCache.set(key, { at: Date.now(), ver, p });
+          if (readCache.size > 200) readCache.delete(readCache.keys().next().value);
+        }
+        return p.then(r => (r && !r.error && r.data && typeof structuredClone === 'function') ? Object.assign({}, r, { data: structuredClone(r.data) }) : r).then(resolve, reject);
+      };
+      return fb;
+    };
+    ['insert', 'upsert', 'update', 'delete'].forEach(m => {
+      const orig = qb[m].bind(qb);
+      qb[m] = (...args) => wrapThen(orig(...args), r => { notifyWrite(table, r); return r; });
+    });
+    return qb;
+  };
+})();
+
   // ══════════════════════════════════
 // MAINTENANCE BANNER — Supabase synced
 // ══════════════════════════════════
@@ -159,6 +235,7 @@ async function migrateBillPaymentDates() {
 }
 
 async function fetchMaintenanceState() {
+  if (document.hidden) return; // no polling while the window is in the background
   try {
     const { data, error } = await db.from('system_settings')
       .select('value')
@@ -495,48 +572,6 @@ async function seedExistingStaff() {
   await loadDynamicStaffFromSupabase();
 }
 
-async function loadDynamicStaffFromSupabase() {
-  const { data: dynamicStaff } = await db.from('staff_members')
-    .select('name, salary_amount, salary_freq, salary_start_month')
-    .eq('is_active', true);
-
-  if (dynamicStaff && dynamicStaff.length) {
-    const knownSeeds = new Set(['penninah nyandia','githaiga njoroge','james','alvan','ketty','joseph']);
-    const currentCfg = getSalaryConfig();
-    let changed = false;
-
-    dynamicStaff.forEach(s => {
-      if (!s.name) return;
-      const nameLower = s.name.toLowerCase();
-      const firstName = s.name.split(' ')[0];
-      const firstLower = firstName.toLowerCase();
-
-      // Skip the four hardcoded caregivers and login staff
-      if (knownSeeds.has(nameLower) || knownSeeds.has(firstLower)) return;
-      if (!s.salary_amount) return;
-
-      if (!currentCfg[firstLower] || currentCfg[firstLower].amount !== parseFloat(s.salary_amount)) {
-        currentCfg[firstLower] = {
-          amount: parseFloat(s.salary_amount),
-          freq: s.salary_freq || 'monthly',
-          name: s.name,
-          start_month: s.salary_start_month || null
-        };
-        changed = true;
-      }
-
-      // Register in KNOWN_STAFF and STAFF_COLORS if missing
-      if (!KNOWN_STAFF.includes(firstName)) {
-        KNOWN_STAFF.push(firstName);
-        STAFF_COLORS[firstName] = { bg:'#f4f6f9', border:'#8a9ab0', text:'#4a5568', dot:'#8a9ab0' };
-      }
-    });
-
-    if (changed) {
-      localStorage.setItem(SALARY_CONFIG_KEY, JSON.stringify(currentCfg));
-    }
-  }
-}
 
 // Login on Enter key
 document.getElementById('login-password').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
@@ -3605,14 +3640,15 @@ function adlRestore(data) {
   });
 }
 
-function adlDisplayVal(val) {
+function adlDisplayVal(val, field) {
+  if (field === 'meds_taken' && val === 'all') return 'All taken';
   const map = {
     done:'Done', assisted:'Assisted', refused:'Refused', na:'N/A',
     all:'All', most:'Most', little:'Little',
     good:'Good', fair:'Fair', poor:'Poor', yes:'Yes', no:'No',
     calm:'Calm', happy:'Happy', anxious:'Anxious', withdrawn:'Withdrawn',
     agitated:'Agitated', confused:'Confused',
-    all:'All taken', partial:'Partial', not_due:'Not due',
+    partial:'Partial', not_due:'Not due',
     continent:'Continent', occasional:'Occasional', incontinent:'Incontinent',
     low:'Low', moderate:'Moderate', high:'High',
     independent:'Independent', device:'Device', bedbound:'Bedbound',
@@ -3650,7 +3686,7 @@ async function renderADL() {
   container.innerHTML = entries.map(e => {
     const pills = fields.filter(d => e[d.k]).map(d => {
       const css = adlFlagCss(e[d.k]);
-      return `<span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11.5px;border:1px solid;margin:2px;${css}">${d.l}: ${adlDisplayVal(e[d.k])}</span>`;
+      return `<span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11.5px;border:1px solid;margin:2px;${css}">${d.l}: ${adlDisplayVal(e[d.k], d.k)}</span>`;
     }).join('');
     return `<div class="note-card" style="cursor:default;">
       <div class="note-card-header">
@@ -3849,12 +3885,6 @@ function genReceiptNum() {
 // BILLS & UTILITIES ENGINE
 // ══════════════════════════════════
 
-function toLocalDateStr(date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
 
 const BILL_ICONS = {
   'Rent / Housing': '🏠', 'Power / Electricity': '⚡', 'Water': '💧',
@@ -7075,20 +7105,6 @@ function printCredentialsForm() {
   setTimeout(() => { win.print(); win.addEventListener('afterprint', () => { win.close(); window.focus(); }); }, 700);
 }
 
-async function exportCredentialsPDF() {
-  const html = buildCredentialsHTML();
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ unit:'pt', format:'letter' });
-  const container = document.createElement('div');
-  container.style.cssText = 'position:fixed;left:-9999px;top:0;width:816px;background:#fff;font-family:Times New Roman,serif;font-size:12px;';
-  container.innerHTML = html;
-  document.body.appendChild(container);
-  const name = (document.getElementById('cred-staff-name').value || 'Staff').replace(/\s+/g,'_');
-  doc.html(container, {
-    callback: (d) => { document.body.removeChild(container); d.save(`CredentialsChecklist_${name}_${getWATodayStr()}.pdf`); setTimeout(() => window.focus(), 300); },
-    x:36, y:20, width:540, windowWidth:816
-  });
-}
 
 // ══════════════════════════════════
 // STAFF DOCS — SUPABASE SAVE / LIST
@@ -8760,9 +8776,14 @@ async function checkVitalsAlerts(sendEmail) {
   const activeResidents = residents.filter(r => !r.status || r.status === 'active');
   const now = Date.now();
   const overdueVitals = [];
+  const latestByRes = {};
+  if (activeResidents.length) {
+    const { data: vrows } = await db.from('vitals').select('resident_id, vitals_date').in('resident_id', activeResidents.map(r => r.id));
+    (vrows || []).forEach(v => { if (v.vitals_date && (!latestByRes[v.resident_id] || v.vitals_date > latestByRes[v.resident_id])) latestByRes[v.resident_id] = v.vitals_date; });
+  }
   for (const res of activeResidents) {
-    const { data: vitals } = await db.from('vitals').select('vitals_date').eq('resident_id', res.id).order('vitals_date', { ascending: false }).limit(1);
-    const latest = vitals && vitals.length ? new Date(vitals[0].vitals_date + 'T23:59:59') : null;
+    const lastDate = latestByRes[res.id];
+    const latest = lastDate ? new Date(lastDate + 'T23:59:59') : null;
     const hoursAgo = latest ? Math.round((now - latest.getTime()) / 3600000) : null;
     if (!latest || (now - latest.getTime()) > cutoffMs) overdueVitals.push({ res, hoursAgo, latest });
   }
