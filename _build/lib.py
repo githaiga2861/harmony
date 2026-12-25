@@ -210,7 +210,9 @@ def layout(slug, title, desc, content, hint_pop=None):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(full_title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta name="theme-color" content="#FBF8F1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="{html.escape(full_title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="https://harmonylivinghouse.com/assets/img/home/exterior-front.jpg">
@@ -237,7 +239,7 @@ def layout(slug, title, desc, content, hint_pop=None):
   </div>
 </div></div>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Harmony Living House home"><img src="assets/img/logo.png" alt="Harmony Living House Adult Family Home logo" width="385" height="300"></a>
+  <a class="brand" href="index.html" aria-label="Harmony Living House home"><picture class="logo-pic"><source srcset="assets/img/logo-white.png" media="(prefers-color-scheme: dark)"><img src="assets/img/logo.png" alt="Harmony Living House Adult Family Home logo" width="385" height="300"></picture></a>
   <nav aria-label="Main">{nav_html(slug)}</nav>
   <div class="header-cta">
     {btn('Schedule a Tour','contact.html')}
@@ -247,7 +249,7 @@ def layout(slug, title, desc, content, hint_pop=None):
 <div class="drawer" aria-hidden="false">
   <div class="scrim" data-menu-close></div>
   <div class="panel" role="dialog" aria-label="Menu">
-    <div class="panel-top"><img src="assets/img/logo.png" alt="Harmony Living House"><button class="panel-close" type="button" aria-label="Close menu" data-menu-close>{sicon('x')}</button></div>
+    <div class="panel-top"><picture class="logo-pic"><source srcset="assets/img/logo-white.png" media="(prefers-color-scheme: dark)"><img src="assets/img/logo.png" alt="Harmony Living House"></picture><button class="panel-close" type="button" aria-label="Close menu" data-menu-close>{sicon('x')}</button></div>
     <nav>{drawer_links(slug)}</nav>
     <div class="panel-foot">{btn('Schedule a Tour','contact.html')}{btn('Call '+s['phone'],'tel:'+s['tel'],'line','phone')}{social()}</div>
   </div>
@@ -269,7 +271,7 @@ def layout(slug, title, desc, content, hint_pop=None):
 <footer class="footer"><div class="wrap">
   <div class="f-grid">
     <div class="f-brand" data-reveal="up">
-      <img src="assets/img/logo.png" alt="Harmony Living House Adult Family Home logo" loading="lazy">
+      <picture class="logo-pic"><source srcset="assets/img/logo-white.png" media="(prefers-color-scheme: dark)"><img src="assets/img/logo.png" alt="Harmony Living House Adult Family Home logo" loading="lazy"></picture>
       <p>A Washington State licensed adult family home in Chehalis, where every resident is cared for like family, around the clock.</p>
       {social('lg')}
     </div>

@@ -673,3 +673,66 @@ html.xmas .xmas-greet,html.xmas .xmas-count{display:inline-flex!important}
 @keyframes starglow{50%{filter:drop-shadow(0 0 4px #F4C430) brightness(1.15);transform:scale(1.12)}}
 .xmas.menu-open .burger::before,.xmas.menu-open .burger::after{opacity:0}
 .xmas.menu-open .burger span::before,.xmas.menu-open .burger span::after{width:20px;margin-left:-10px}
+
+/* ===== Dark mode (system / browser dark setting) ===== */
+.logo-pic{display:contents}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --ivory:#111318; --cream:#15181E; --grey:#181B21; --grey-2:#272B33; --line:#3A3428;
+    --ink:#FAF6EC; --ink-2:#ECE6DA; --ink-soft:#CFC8BA;
+    --gold-deep:#E0BE68; --gold-light:#8C7430; --gold-soft:#2A2417;
+    --sage-soft:#1C241D;
+    --surface:#1B1E25; --surface-2:#22262E;
+    --shadow-sm:0 4px 18px rgba(0,0,0,.35);
+    --shadow:0 18px 50px rgba(0,0,0,.5);
+    --shadow-gold:0 22px 60px rgba(0,0,0,.55);
+  }
+  body{color:var(--ink-2);background:var(--ivory)}
+  a{color:inherit}
+  /* white panels become dark surfaces */
+  .social a,.drop,.burger,.card,.f-badge,.facts,.step,.mini,.g-item,.lb-close,.faq details,.hint-pop,
+  .c-card,.form,.totop,.founder,.avail,.xmas-count,.xmas-moments .mini{background:var(--surface);border-color:var(--line)}
+  .field input,.field select,.field textarea{border-color:#454036}
+  .field input:focus,.field select:focus,.field textarea:focus{background:#262A33}
+  .field input::placeholder,.field textarea::placeholder{color:#9C9588}
+  .field label,label{color:var(--ink-2)}
+  /* translucent cream glass -> translucent dark glass */
+  .site-header{background:rgba(17,19,24,.9)}
+  .site-header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);border-bottom-color:var(--grey-2)}
+  .chip{background:rgba(27,30,37,.85);color:var(--ink-2)}
+  .hero-logo,.tag,.g-item .zoom,.founder-tag{background:rgba(23,26,32,.9)}
+  .mbar{background:rgba(17,19,24,.96)}
+  .mbar a{background:var(--surface);color:var(--ink)}
+  .lightbox{background:rgba(10,11,14,.98)}
+  .ico-badge{background:linear-gradient(145deg,#2A2E37,var(--gold-soft));border-color:#5C4D25}
+  .hint{background:linear-gradient(135deg,var(--sage-soft),var(--surface));border-color:#34402F}
+  /* photo overlays: fade to dark instead of cream so text stays readable */
+  .hero::before{background:radial-gradient(ellipse at center,rgba(17,19,24,.9) 0%,rgba(17,19,24,.82) 45%,rgba(17,19,24,.55) 100%)}
+  .page-hero::before{background:radial-gradient(ellipse at center,rgba(17,19,24,.93) 0%,rgba(17,19,24,.88) 50%,rgba(17,19,24,.7) 100%)}
+  .cta::before{background:radial-gradient(ellipse at center,rgba(17,19,24,.93) 0%,rgba(17,19,24,.86) 55%,rgba(17,19,24,.7) 100%)}
+  .tile::before{background:linear-gradient(180deg,rgba(17,19,24,0) 25%,rgba(17,19,24,.9) 62%,rgba(17,19,24,.97))}
+  /* buttons and bars that used dark ink as a background */
+  .btn-line{border-color:var(--ink);color:var(--ink)}
+  .btn-line:hover{color:#111318}
+  .skip{background:var(--gold);color:#111318}
+  .announce{background:#0A0B0E;color:#F6EDD3;border-bottom:1px solid var(--grey-2)}
+  .burger span,.burger span::before,.burger span::after{background:var(--ink)}
+  /* text tones */
+  h1,h2,h3,h4{color:var(--ink)}
+  .lead,.card-body p,.crumbs{color:var(--ink-soft)}
+  .footer{color:var(--ink-soft)}
+  .nav>li>a,.nav>li>button{color:var(--ink-2)}
+  .eyebrow{color:var(--gold-deep)}
+  /* logo glow suits dark better than a drop shadow */
+  .brand img{filter:drop-shadow(0 4px 14px rgba(201,162,63,.18))}
+  /* Christmas extras */
+  .polaroid{background:#F4EFE4}
+  .polaroid figcaption{color:#272C35}
+  .xmas-farewell{background:linear-gradient(180deg,var(--ivory),#1A1513)}
+  .xmas-moments .ico-badge{background:linear-gradient(145deg,#2A2E37,#3A1E24);border-color:#6B2C36}
+  .xmas .burger{border-color:#2F4A37;background:linear-gradient(180deg,#1E2A22,#16201A)}
+  iframe{filter:brightness(.85) contrast(1.05)}
+  .card,.tile,.mini,.step,.g-item,.c-card,.faq details,.form,.facts,.cta{box-shadow:var(--shadow-sm),inset 0 0 0 1px rgba(255,255,255,.04)}
+  .xf-sign{color:#7FC79A}
+}
