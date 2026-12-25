@@ -677,6 +677,9 @@ html.xmas .xmas-greet,html.xmas .xmas-count{display:inline-flex!important}
 /* ===== Dark mode (system / browser dark setting) ===== */
 .logo-pic{display:contents}
 @media (prefers-color-scheme: dark){
+  img.logo-light{display:none!important}
+  img.logo-dark{display:inline-block!important}
+  .f-brand img.logo-dark{display:block!important}
   :root{
     color-scheme:dark;
     --ivory:#111318; --cream:#15181E; --grey:#181B21; --grey-2:#272B33; --line:#3A3428;
@@ -735,4 +738,5 @@ html.xmas .xmas-greet,html.xmas .xmas-count{display:inline-flex!important}
   iframe{filter:brightness(.85) contrast(1.05)}
   .card,.tile,.mini,.step,.g-item,.c-card,.faq details,.form,.facts,.cta{box-shadow:var(--shadow-sm),inset 0 0 0 1px rgba(255,255,255,.04)}
   .xf-sign{color:#7FC79A}
+  .hero-name::after{background:linear-gradient(90deg,rgba(232,207,134,.15) 0%,rgba(232,207,134,.6) 45%,#E8CF86 100%)}
 }

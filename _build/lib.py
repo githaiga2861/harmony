@@ -1,7 +1,9 @@
 """Shared template, icons and components for the Harmony Living House website.
 Run:  python3 _build/build.py   (from the repo root) to regenerate every public page.
 """
-import re, html
+import re, html, hashlib, pathlib
+def _ver(f):
+    return hashlib.md5((pathlib.Path(__file__).resolve().parent.parent/f).read_bytes()).hexdigest()[:8]
 
 SITE = {
     'name': 'Harmony Living House',
@@ -223,8 +225,8 @@ def layout(slug, title, desc, content, hint_pop=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/season.js"></script>
+<link rel="stylesheet" href="assets/site.css?v={_ver('assets/site.css')}">
+<script src="assets/season.js?v={_ver('assets/season.js')}"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -239,7 +241,7 @@ def layout(slug, title, desc, content, hint_pop=None):
   </div>
 </div></div>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Harmony Living House home"><picture class="logo-pic"><source srcset="assets/img/logo-white.png" media="(prefers-color-scheme: dark)"><img src="assets/img/logo.png" alt="Harmony Living House Adult Family Home logo" width="385" height="300"></picture></a>
+  <a class="brand" href="index.html" aria-label="Harmony Living House home"><img class="logo-light" src="assets/img/logo.png" alt="Harmony Living House Adult Family Home logo" width="385" height="300"><img class="logo-dark" src="assets/img/logo-white.png" width="385" height="300" alt="" aria-hidden="true" style="display:none"></a>
   <nav aria-label="Main">{nav_html(slug)}</nav>
   <div class="header-cta">
     {btn('Schedule a Tour','contact.html')}
@@ -249,7 +251,7 @@ def layout(slug, title, desc, content, hint_pop=None):
 <div class="drawer" aria-hidden="false">
   <div class="scrim" data-menu-close></div>
   <div class="panel" role="dialog" aria-label="Menu">
-    <div class="panel-top"><picture class="logo-pic"><source srcset="assets/img/logo-white.png" media="(prefers-color-scheme: dark)"><img src="assets/img/logo.png" alt="Harmony Living House"></picture><button class="panel-close" type="button" aria-label="Close menu" data-menu-close>{sicon('x')}</button></div>
+    <div class="panel-top"><img class="logo-light" src="assets/img/logo.png" alt="Harmony Living House"><img class="logo-dark" src="assets/img/logo-white.png" alt="" aria-hidden="true" style="display:none"><button class="panel-close" type="button" aria-label="Close menu" data-menu-close>{sicon('x')}</button></div>
     <nav>{drawer_links(slug)}</nav>
     <div class="panel-foot">{btn('Schedule a Tour','contact.html')}{btn('Call '+s['phone'],'tel:'+s['tel'],'line','phone')}{social()}</div>
   </div>
@@ -271,7 +273,7 @@ def layout(slug, title, desc, content, hint_pop=None):
 <footer class="footer"><div class="wrap">
   <div class="f-grid">
     <div class="f-brand" data-reveal="up">
-      <picture class="logo-pic"><source srcset="assets/img/logo-white.png" media="(prefers-color-scheme: dark)"><img src="assets/img/logo.png" alt="Harmony Living House Adult Family Home logo" loading="lazy"></picture>
+      <img class="logo-light" src="assets/img/logo.png" alt="Harmony Living House Adult Family Home logo" loading="lazy"><img class="logo-dark" src="assets/img/logo-white.png" alt="" aria-hidden="true" style="display:none">
       <p>A Washington State licensed adult family home in Chehalis, where every resident is cared for like family, around the clock.</p>
       {social('lg')}
     </div>
@@ -297,7 +299,7 @@ def layout(slug, title, desc, content, hint_pop=None):
 <button class="totop" type="button" aria-label="Back to top">{sicon('up')}</button>
 <div class="lightbox" role="dialog" aria-label="Photo viewer"><button class="lb-close" type="button" aria-label="Close">{sicon("x")}</button><img class="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><p></p></div>
 {hp}
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v={_ver('assets/site.js')}" defer></script>
 </body>
 </html>
 '''
