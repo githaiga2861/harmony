@@ -272,6 +272,120 @@
     }
   }
 
+  /* ═══ New Year season extras ═══ */
+  if (document.documentElement.classList.contains('ny')) {
+    var nowD = new Date(), NY = nowD.getMonth() === 11 ? nowD.getFullYear() + 1 : nowD.getFullYear();
+    document.querySelectorAll('[data-ny-year]').forEach(function (e) { e.textContent = NY; });
+    /* gold star lights */
+    var GOLDS = ['#E9CF83', '#C9A23F', '#FFF1C9', '#E7B8A3'];
+    function goldLights(host) {
+      if (!host) return;
+      var f = document.createElement('div'); f.className = 'fairy gold'; f.setAttribute('aria-hidden', 'true');
+      var n = Math.ceil(Math.max(window.screen.width || 0, window.innerWidth, 1400) / 30), h = '';
+      for (var i = 0; i < n; i++) h += '<i style="--c:' + GOLDS[i % GOLDS.length] + ';--dl:' + (((i * 0.17) % 2.6) - 2.6).toFixed(2) + 's"></i>';
+      f.innerHTML = h; host.appendChild(f);
+    }
+    goldLights(document.querySelector('.site-header'));
+    goldLights(document.querySelector('.mbar'));
+    goldLights(document.querySelector('.ny-farewell'));
+
+    /* live countdown to midnight Jan 1, Pacific time */
+    var nc = document.querySelector('[data-ny-count]');
+    if (nc) {
+      var target = Date.UTC(NY, 0, 1, 8, 0, 0); /* 00:00 PST = 08:00 UTC */
+      var pad = function (v) { return (v < 10 ? '0' : '') + v; };
+      var tickCount = function () {
+        var ms = target - Date.now();
+        if (ms <= 0) {
+          nc.innerHTML = '<span class="msg">Happy New Year! Welcome to <em>' + NY + '</em></span>';
+          return false;
+        }
+        var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+        nc.innerHTML = '<span class="lbl">Countdown to ' + NY + '</span><div class="units">' +
+          '<div class="u"><b>' + d + '</b><small>' + (d === 1 ? 'Day' : 'Days') + '</small></div>' +
+          '<div class="u"><b>' + pad(hh) + '</b><small>Hours</small></div>' +
+          '<div class="u"><b>' + pad(mm) + '</b><small>Min</small></div>' +
+          '<div class="u"><b>' + pad(ss) + '</b><small>Sec</small></div></div>';
+        return true;
+      };
+      if (tickCount()) { var nci = setInterval(function () { if (!tickCount()) clearInterval(nci); }, 1000); }
+    }
+
+    if (!reduce) {
+      var alive = true;
+      document.addEventListener('visibilitychange', function () { alive = !document.hidden; if (alive) { requestAnimationFrame(fw); requestAnimationFrame(cf); } });
+      var DPR = Math.min(window.devicePixelRatio || 1, 2);
+      var darkUI = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var PAL = darkUI ? ['#E9CF83', '#F7E7B4', '#C9A23F', '#FFFFFF', '#E7B8A3'] : ['#C9A23F', '#B08A2E', '#D9A441', '#9A6F0A', '#C98A6B'];
+
+      /* elegant fireworks inside the hero */
+      var hero = document.querySelector('.hero'), fc, fx, FW = 0, FH = 0, sparks = [], rockets = [], nextAt = 0;
+      function fsize() { FW = hero.clientWidth; FH = hero.clientHeight; fc.width = FW * DPR; fc.height = FH * DPR; fx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+      function launch() {
+        rockets.push({ x: FW * (0.12 + Math.random() * 0.76), y: FH + 10, ty: FH * (0.12 + Math.random() * 0.3), v: 6 + Math.random() * 2, c: PAL[Math.floor(Math.random() * PAL.length)] });
+      }
+      function burst(x, y, c) {
+        var n = 46 + Math.floor(Math.random() * 20);
+        for (var i = 0; i < n; i++) {
+          var a = (i / n) * Math.PI * 2, sp = 1.4 + Math.random() * 2.4;
+          sparks.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < 0.25 ? '#FFFFFF' : c });
+        }
+      }
+      function fw(t) {
+        if (!alive || !fc) return;
+        fx.clearRect(0, 0, FW, FH);
+        if (t > nextAt) { launch(); nextAt = t + 1600 + Math.random() * 1800; }
+        for (var i = rockets.length - 1; i >= 0; i--) {
+          var r = rockets[i]; r.y -= r.v; r.v *= 0.985;
+          fx.globalAlpha = 0.8; fx.fillStyle = r.c; fx.fillRect(r.x - 1, r.y, 2, 7);
+          if (r.y <= r.ty || r.v < 1.2) { burst(r.x, r.y, r.c); rockets.splice(i, 1); }
+        }
+        for (var j = sparks.length - 1; j >= 0; j--) {
+          var p = sparks[j]; p.x += p.vx; p.y += p.vy; p.vx *= 0.975; p.vy = p.vy * 0.975 + 0.035; p.life -= 0.012;
+          if (p.life <= 0) { sparks.splice(j, 1); continue; }
+          fx.globalAlpha = Math.max(0, p.life) * 0.85; fx.fillStyle = p.c;
+          fx.beginPath(); fx.arc(p.x, p.y, 1.6, 0, 6.283); fx.fill();
+        }
+        fx.globalAlpha = 1;
+        requestAnimationFrame(fw);
+      }
+      if (hero) {
+        fc = document.createElement('canvas'); fc.id = 'nyfx'; fc.setAttribute('aria-hidden', 'true');
+        hero.insertBefore(fc, hero.querySelector('.wrap'));
+        fx = fc.getContext('2d'); fsize(); window.addEventListener('resize', fsize);
+        requestAnimationFrame(fw);
+      }
+
+      /* light gold confetti drifting down the page */
+      var cc = document.createElement('canvas'); cc.id = 'confetti'; cc.setAttribute('aria-hidden', 'true'); document.body.appendChild(cc);
+      var cx = cc.getContext('2d'), CW = 0, CH = 0, bits = [];
+      function csize() { CW = window.innerWidth; CH = window.innerHeight; cc.width = CW * DPR; cc.height = CH * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+      csize(); window.addEventListener('resize', csize);
+      for (var k = 0, N = CW < 760 ? 16 : 32; k < N; k++) {
+        bits.push({ x: Math.random() * CW, y: Math.random() * CH, w: 3 + Math.random() * 4, h: 6 + Math.random() * 6, s: 0.35 + Math.random() * 0.6, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.05, ph: Math.random() * 6.28, c: PAL[Math.floor(Math.random() * PAL.length)], star: Math.random() < 0.3 });
+      }
+      function cf() {
+        if (!alive) return;
+        cx.clearRect(0, 0, CW, CH);
+        for (var i = 0; i < bits.length; i++) {
+          var b = bits[i]; b.y += b.s; b.ph += 0.02; b.x += Math.sin(b.ph) * 0.4; b.r += b.vr;
+          if (b.y > CH + 12) { b.y = -12; b.x = Math.random() * CW; }
+          cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.globalAlpha = 0.7; cx.fillStyle = b.c;
+          if (b.star) {
+            cx.beginPath();
+            for (var q = 0; q < 8; q++) { var rr = q % 2 ? 1.6 : 4.2, aa = q * Math.PI / 4; cx.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr); }
+            cx.closePath(); cx.fill();
+          } else {
+            cx.scale(1, Math.abs(Math.cos(b.ph * 2)) * 0.8 + 0.2); cx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+          }
+          cx.restore();
+        }
+        requestAnimationFrame(cf);
+      }
+      requestAnimationFrame(cf);
+    }
+  }
+
   /* Year */
   document.querySelectorAll('[data-year]').forEach(function (y) { y.textContent = new Date().getFullYear(); });
 })();

@@ -38,6 +38,7 @@ home = f'''
   <div class="hero-media">{img(OWN_WIDE, "Harmony Living House: a blue single-story home with white trim, a covered porch and a railed ramp to the front door", eager=True)}</div>
   <div class="wrap"><div class="hero-copy">
     <span class="xmas-only xmas-greet" data-reveal="down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2M2.6 10.6l3.2-.3-1.2-3M21.4 13.4l-3.2.3 1.2 3M2.6 13.4l3.2.3-1.2 3M21.4 10.6l-3.2-.3 1.2-3"/></svg>Season's Greetings</span>
+    <span class="ny-only ny-greet" data-reveal="down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Happy New Year <b data-ny-year>2027</b></span>
     <span class="hero-name" data-reveal="zoom">HARMONY LIVING HOUSE</span>
     <span class="eyebrow" data-reveal="up">Licensed Adult Family Home &middot; Chehalis, Washington</span>
     <h1 data-split style="--d:.1s">A real home, with <em>caring hands</em> around the clock</h1>
@@ -50,6 +51,7 @@ home = f'''
     </div>
     <div data-availability style="margin-top:16px"></div>
     <div class="xmas-only xmas-count" data-xmas-count></div>
+    <div class="ny-only ny-count" data-ny-count aria-live="polite"></div>
   </div></div>
 </section>
 
@@ -76,6 +78,16 @@ home = f'''
   </div>
 </div></section>
 
+<section class="section ny-only ny-feature" aria-label="New Year at Harmony"><div class="wrap">
+  <div class="ny-year" aria-hidden="true"><span data-ny-year>2027</span></div>
+  {sec_head("New Year at Harmony","Welcoming a new year <em>together</em>","As one year closes and another begins, we pause to celebrate the people who make this house a home: our residents, their families and the caregivers who show up for them every single day.")}
+  <div class="mini-steps ny-moments" data-stagger=".12">
+    <div class="mini" data-reveal="up" data-draw><div class="ico-badge">{icon("heart")}</div><h3>Gratitude &amp; reflection</h3><p>Sharing favourite memories from the past year and giving thanks for the good moments, big and small.</p></div>
+    <div class="mini" data-reveal="up" data-draw><div class="ico-badge">{icon("sparkle")}</div><h3>A festive toast</h3><p>Sparkling cider, music and a celebratory table to ring in the new year in comfort and good company.</p></div>
+    <div class="mini" data-reveal="up" data-draw><div class="ico-badge">{icon("calendar")}</div><h3>Fresh starts</h3><p>New activities, refreshed routines and care goals reviewed with each resident for the year ahead.</p></div>
+    <div class="mini" data-reveal="up" data-draw><div class="ico-badge">{icon("users")}</div><h3>Family time</h3><p>Families are warmly welcome to visit and start the new year alongside their loved ones.</p></div>
+  </div>
+</div></section>
 
 <section class="section"><div class="wrap feature">
   <div class="f-media" data-reveal="left">

@@ -259,6 +259,17 @@ def layout(slug, title, desc, content, hint_pop=None):
 <main id="main">
 {content}
 </main>
+<section class="ny-only ny-farewell" aria-label="Happy New Year">
+  <div class="ny-stars" aria-hidden="true">
+    <span class="ny-star s1"></span><span class="ny-star s2"></span><span class="ny-star s3"></span><span class="ny-star s4"></span><span class="ny-star s5"></span>
+  </div>
+  <div class="wrap center">
+    <span class="eyebrow">Happy New Year</span>
+    <h2 class="xf-title">Cheers to <em><span data-ny-year>2027</span></em> from our home to yours</h2>
+    <p class="lead">Thank you to every resident, family and friend of Harmony for a wonderful year. We look forward to another year of warmth, good care and moments worth sharing.</p>
+    <p class="ny-sign">With love, Penninah &amp; the Harmony Living House family</p>
+  </div>
+</section>
 <section class="xmas-only xmas-farewell" aria-label="Season's greetings">
   <div class="baubles" aria-hidden="true">
     <span class="bauble b1"></span><span class="bauble b2"></span><span class="bauble b3"></span><span class="bauble b4"></span><span class="bauble b5"></span>
